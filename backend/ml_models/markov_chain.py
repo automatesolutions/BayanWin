@@ -20,6 +20,12 @@ try:
 except ImportError:
     HAS_SKLEARN = False
 
+# Tunables (weekly ML review). The sampled deltas fix the ticket's gaps; the first
+# number sets where the ticket sits. Drawing the first number from the history of
+# real first numbers keeps ticket sums in line with real draws. It does not change
+# the odds of any number being drawn.
+FIRST_NUMBER_FROM_HISTORY = True
+
 
 def numbers_to_deltas(numbers: Tuple[int, ...]) -> Tuple[int, ...]:
     """
@@ -159,6 +165,8 @@ class MarkovChainModel:
         self.probabilistic_transitions = None
         # Delta state -> original numbers mapping (for reverse lookup)
         self.state_to_numbers = None
+        # Counts of the smallest number in each historical draw
+        self.first_number_counts = None
         # All observed delta states
         self.states = None
         # Latent space: PCA model, scaler, cluster assignments
@@ -253,6 +261,10 @@ class MarkovChainModel:
                 }
         
         self.states = list(self.transition_matrix.keys())
+        first_counts = np.zeros(self.max_number + 1)
+        for idx in range(len(df)):
+            first_counts[self._get_numbers_from_row(df.iloc[idx])[0]] += 1
+        self.first_number_counts = first_counts
         self.state_to_numbers = dict(state_to_numbers_map)
         
         # Latent space: PCA + KMeans on delta sequences
@@ -310,6 +322,16 @@ class MarkovChainModel:
             val = max(1, val)  # Deltas must be positive
             sampled.append(val)
         return tuple(sampled)
+
+    def _sample_first_number(self, deltas: Tuple[int, ...]) -> Optional[int]:
+        """Sample the smallest number from history, among starts where the deltas still fit."""
+        if not FIRST_NUMBER_FROM_HISTORY or self.first_number_counts is None:
+            return None
+        max_start = self.max_number - sum(max(1, int(d)) for d in deltas)
+        if max_start < 1:
+            return None
+        w = self.first_number_counts[1:max_start + 1] + 0.5  # light smoothing
+        return int(np.random.choice(np.arange(1, max_start + 1), p=w / w.sum()))
     
     def predict(self, game_type: str) -> List[int]:
         """
@@ -350,8 +372,10 @@ class MarkovChainModel:
             # Sample deltas from N(μ, σ)
             sampled_deltas = self._sample_from_distribution(mean_d, std_d)
             
-            # Convert to numbers (try a few start offsets for validity)
-            for offset in range(0, min(10, self.max_number)):
+            # Place the gaps: first number from history, else the old fixed offsets
+            first = self._sample_first_number(sampled_deltas)
+            offsets = ([first - 1] if first else []) + list(range(0, min(10, self.max_number)))
+            for offset in offsets:
                 try:
                     result = deltas_to_numbers(sampled_deltas, self.max_number, offset)
                     if len(result) == 6 and all(1 <= n <= self.max_number for n in result):

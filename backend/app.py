@@ -18,7 +18,7 @@ from services.memory_service import (
 )
 from config import Config
 from typing import Optional, Any, Dict, List, Tuple
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from pydantic import BaseModel
 from openai import APIConnectionError, AuthenticationError, RateLimitError
 import concurrent.futures
@@ -261,6 +261,16 @@ async def get_results(
         out['total'] = total
     return out
 
+def first_draw_after(pred_date: date, draw_dates_sorted: List[date], max_days: int = 7) -> Optional[date]:
+    """The one draw a prediction is scored against: the first draw strictly after the
+    prediction date, within max_days. Each prediction gets one accuracy row, so DRL and
+    Miro learn from each pick's own draw instead of 2-3 draws per pick."""
+    i = bisect_right(draw_dates_sorted, pred_date)
+    if i < len(draw_dates_sorted) and (draw_dates_sorted[i] - pred_date).days <= max_days:
+        return draw_dates_sorted[i]
+    return None
+
+
 async def auto_calculate_accuracy_for_new_results(
     game_type: str = None,
     *,
@@ -306,6 +316,8 @@ async def auto_calculate_accuracy_for_new_results(
 
             candidate_result_ids = {str(r.get('id')) for r in valid_results if r.get('id')}
             existing_accuracy = instantdb.get_prediction_accuracy(game)
+            # A prediction that already has any accuracy row is not scored again.
+            already_scored = {str(acc.get('prediction_id')) for acc in existing_accuracy if acc.get('prediction_id')}
             existing_pairs = set()
             for acc in existing_accuracy:
                 pred_id = acc.get('prediction_id')
@@ -338,6 +350,12 @@ async def auto_calculate_accuracy_for_new_results(
                 for r in valid_results
             ]
             results_with_date = [(r, d) for (r, d) in results_with_date if d is not None]
+            # Duplicate rows for one draw date: keep the first, so a pick is scored once.
+            one_per_date = {}
+            for r, d in results_with_date:
+                one_per_date.setdefault(d, r)
+            results_with_date = [(r, d) for d, r in one_per_date.items()]
+            draw_dates_sorted = sorted(d for _, d in results_with_date)
 
             # Predictions sorted by prediction date — use bisect instead of scanning all preds per result
             pred_dated: List[Tuple[date, Any]] = []
@@ -379,6 +397,8 @@ async def auto_calculate_accuracy_for_new_results(
                 i_hi = bisect_left(pred_dates_sorted, result_date_obj)
                 for j in range(i_lo, i_hi):
                     pred_date_obj, p = pred_dated[j]
+                    if first_draw_after(pred_date_obj, draw_dates_sorted) != result_date_obj:
+                        continue  # this pick belongs to an earlier draw
                     matching_predictions.append(p)
                     logger.debug(
                         "Match: prediction %s (%s) → result %s (%s)",
@@ -391,8 +411,8 @@ async def auto_calculate_accuracy_for_new_results(
                 for prediction in matching_predictions:
                     pred_id = str(prediction.get('id'))
                     
-                    # Check if this pair already has accuracy calculated
-                    if (pred_id, result_id) in existing_pairs:
+                    # Check if this pair (or this prediction) already has accuracy calculated
+                    if (pred_id, result_id) in existing_pairs or pred_id in already_scored:
                         continue
                     
                     # Calculate accuracy automatically
@@ -430,6 +450,7 @@ async def auto_calculate_accuracy_for_new_results(
                         
                         instantdb.create_prediction_accuracy(game, accuracy_data)
                         existing_pairs.add((pred_id, result_id))
+                        already_scored.add(pred_id)
                         calculated_count += 1
                         total_calculated += 1
                         
@@ -956,8 +977,14 @@ def _prediction_pipeline(
     game_type: str,
     include_council: bool,
     stream_queue: Optional[queue.Queue] = None,
+    dry_run: bool = False,
 ) -> Optional[Dict[str, Any]]:
-    """Run six core models + Miro, optionally pushing NDJSON events to stream_queue."""
+    """Run six core models + Miro, optionally pushing NDJSON events to stream_queue.
+
+    dry_run=True runs every model but writes nothing: no prediction rows, no accuracy
+    rows, no Miro LLM call or route cache, no council. Used by the weekly ML review's
+    E2E tests so they never add rows to production data.
+    """
     import time
 
     target_draw_date = date.today().isoformat()
@@ -1032,8 +1059,11 @@ def _prediction_pipeline(
             'previous_prediction_5': prev_preds[4] if len(prev_preds) > 4 else None,
             'created_at': datetime.now().isoformat(),
         }
-        new_prediction = instantdb.create_prediction(game_type, prediction_data)
-        prediction_id = new_prediction.get('id', 'unknown')
+        if dry_run:
+            new_prediction = {}
+        else:
+            new_prediction = instantdb.create_prediction(game_type, prediction_data)
+        prediction_id = new_prediction.get('id', 'dry-run' if dry_run else 'unknown')
         print(f"   ✅ Created NEW prediction record with ID: {prediction_id}")
         logger.info(f"   ✅ Created NEW prediction record with ID: {prediction_id} (old predictions preserved)")
         predictions[model_name] = {
@@ -1092,7 +1122,16 @@ def _prediction_pipeline(
                 continue
             _persist_core(name, nums, elapsed, idx_log)
 
-    if getattr(Config, "MIRO_STRATEGY_ENABLED", True):
+    if dry_run:
+        # Deterministic Miro fallback only: no LLM call, no route cache, no DB write.
+        try:
+            miro_numbers = [int(n) for n in deterministic_fallback_votes(predictions, game_type)]
+            predictions["Miro"] = {"numbers": miro_numbers, "previous_predictions": [],
+                                   "prediction_id": None, "jev_route": "code:vote (dry_run)"}
+        except Exception as e:
+            predictions["Miro"] = {"error": str(e)}
+        _emit_predict_stream(stream_queue, {"event": "model", "model": "Miro", "predictions": {"Miro": predictions["Miro"]}})
+    elif getattr(Config, "MIRO_STRATEGY_ENABLED", True):
         miro_label = "Miro"
         if Config.LLM_API_KEY:
             logger.info("Running Miro strategy via Jev route miro_pick…")
@@ -1180,23 +1219,26 @@ def _prediction_pipeline(
     logger.info(f"   Failed: {sum(1 for p in predictions.values() if 'error' in p)}/{n_cards}")
     logger.info("=" * 80)
 
-    try:
-        def run_auto_calculate():
-            import asyncio as aio
-            try:
-                aio.run(auto_calculate_accuracy_for_new_results(game_type))
-            except Exception as e:
-                logger.warning(f"Background auto-calculation failed: {e}")
+    if dry_run:
+        logger.info("dry_run: skipped accuracy auto-calculation and council")
+    else:
+        try:
+            def run_auto_calculate():
+                import asyncio as aio
+                try:
+                    aio.run(auto_calculate_accuracy_for_new_results(game_type))
+                except Exception as e:
+                    logger.warning(f"Background auto-calculation failed: {e}")
 
-        thread = threading.Thread(target=run_auto_calculate)
-        thread.daemon = True
-        thread.start()
-        logger.info(f"✅ Triggered background auto-calculation of accuracy for {game_type}")
-    except Exception as e:
-        logger.warning(f"Failed to trigger auto-calculation after prediction generation: {e}")
+            thread = threading.Thread(target=run_auto_calculate)
+            thread.daemon = True
+            thread.start()
+            logger.info(f"✅ Triggered background auto-calculation of accuracy for {game_type}")
+        except Exception as e:
+            logger.warning(f"Failed to trigger auto-calculation after prediction generation: {e}")
 
     council_report = None
-    if include_council and Config.LLM_API_KEY and getattr(Config, "LLM_COUNCIL_ENABLED", True):
+    if include_council and not dry_run and Config.LLM_API_KEY and getattr(Config, "LLM_COUNCIL_ENABLED", True):
         try:
             routed = _run_route_sync(
                 "council_report",
@@ -1221,6 +1263,7 @@ def _prediction_pipeline(
                 "predictions": predictions,
                 "timestamp": ts,
                 "council_report": council_report,
+                "dry_run": dry_run,
             },
         )
         return None
@@ -1231,6 +1274,7 @@ def _prediction_pipeline(
         'target_draw_date': target_draw_date,
         'predictions': predictions,
         'timestamp': ts,
+        'dry_run': dry_run,
     }
     if council_report is not None:
         response_payload['council_report'] = council_report
@@ -1242,6 +1286,7 @@ async def generate_predictions(
     game_type: str = Path(..., description="Game type identifier"),
     include_council: bool = Query(False, description="Run LLM council after models (requires LLM_API_KEY)"),
     stream: bool = Query(False, description="Stream NDJSON (application/x-ndjson) as each model finishes"),
+    dry_run: bool = Query(False, description="Run every model but write nothing (no predictions, accuracy, Miro LLM or council)"),
 ):
     """Get predictions from six core ML models, then optional Miro (LLM)."""
     if game_type not in Config.GAMES:
@@ -1252,7 +1297,7 @@ async def generate_predictions(
 
         def worker():
             try:
-                _prediction_pipeline(game_type, include_council, stream_queue=q)
+                _prediction_pipeline(game_type, include_council, stream_queue=q, dry_run=dry_run)
             except Exception as e:
                 logger.exception("Streaming prediction pipeline failed")
                 q.put(json.dumps({"event": "error", "detail": str(e)}) + "\n")
@@ -1272,7 +1317,7 @@ async def generate_predictions(
 
     try:
         # In a worker thread: the models take minutes and must not block result reads or Jev syncs.
-        out = await asyncio.to_thread(_prediction_pipeline, game_type, include_council, None)
+        out = await asyncio.to_thread(_prediction_pipeline, game_type, include_council, None, dry_run)
         return out
     except HTTPException:
         raise

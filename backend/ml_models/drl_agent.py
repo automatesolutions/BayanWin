@@ -26,6 +26,16 @@ import os
 
 logger = logging.getLogger(__name__)
 
+# Tunables (weekly ML review).
+# ISOLATE_TICKET_RNG: map an action to its ticket with a private RandomState(action). The
+#   same action gives the same ticket as before, but the shared NumPy generator is no
+#   longer reseeded, which made the other models' random draws repeat between runs.
+# FINAL_PICK_TEMPERATURE: the final ticket is sampled from the top candidates with
+#   softmax(score / T). 0 = always the single best score (old behaviour, which returned
+#   the same ticket on every run until a new draw arrived).
+ISOLATE_TICKET_RNG = True
+FINAL_PICK_TEMPERATURE = 0.1
+
 
 def _numbers_to_deltas(numbers: List[int]) -> np.ndarray:
     """Convert sorted numbers to delta (spacing) representation."""
@@ -240,8 +250,12 @@ class DRLAgent:
         """Convert action index to number selection."""
         max_number = Config.GAMES[game_type]['max_number']
         numbers_count = Config.GAMES[game_type]['numbers_count']
-        np.random.seed(action)
-        numbers = sorted(np.random.choice(range(1, max_number + 1), size=numbers_count, replace=False))
+        if ISOLATE_TICKET_RNG:
+            rng = np.random.RandomState(action)
+            numbers = sorted(rng.choice(range(1, max_number + 1), size=numbers_count, replace=False))
+        else:
+            np.random.seed(action)
+            numbers = sorted(np.random.choice(range(1, max_number + 1), size=numbers_count, replace=False))
         return [int(n) for n in numbers]
     
     def _check_guard_rails(self, numbers: List[int]) -> Tuple[bool, float]:
@@ -482,15 +496,22 @@ class DRLAgent:
             
             best_action = top_actions[0]
             best_score = -1
+            scores = []
             for action in top_actions:
                 numbers = self._action_to_numbers(int(action), game_type)
                 mc_score = self._mc_validation_score(numbers, self.mc_histogram or {})
                 q_val = q_values[0, action]
                 combined = 0.7 * (q_val - q_values[0].min()) / max(q_values[0].max() - q_values[0].min(), 1e-6) + 0.3 * mc_score
+                scores.append(combined)
                 if combined > best_score:
                     best_score = combined
                     best_action = action
-            action = best_action
+            if FINAL_PICK_TEMPERATURE > 0:
+                z = np.array(scores) / FINAL_PICK_TEMPERATURE
+                p = np.exp(z - z.max())
+                action = top_actions[int(np.random.choice(len(top_actions), p=p / p.sum()))]
+            else:
+                action = best_action
         else:
             action = np.argmax(q_values[0])
         

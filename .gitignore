@@ -66,3 +66,10 @@ Thumbs.db
 
 # Local InstantDB backups (made before data cleanups)
 backups/
+
+# Weekly ML review
+.ml-review/
+.venv-mlreview/
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
