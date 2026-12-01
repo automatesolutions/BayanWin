@@ -1,0 +1,34 @@
+{
+  "last_run": "2026-12-01",
+  "adsense": {
+    "approval_status": "Needs attention",
+    "status_detail": "Your site isn't ready to show ads",
+    "reason": "Site down or unavailable",
+    "reason_text": "We found that your site was down or unavailable. We suggest that you check your application to see if there was a typo in the URL you submitted. When your site is operational, you can resubmit your application.",
+    "ads_txt": "Authorized (per 2026-11-30 look)",
+    "ownership": "Verified",
+    "last_updated": "2026-11-27",
+    "review_allowed_from": "2026-12-04",
+    "request_review_button": false
+  },
+  "checks": {
+    "2026-12-01": {
+      "all_green": false,
+      "apex_https": "200 (~0.4 s) for all four Google agents",
+      "apex_http": "302 -> https://bayanwin.net/",
+      "www_http": "301 -> https://bayanwin.net/ (Namecheap redirect server)",
+      "www_https": "TIMEOUT (15 s) for all agents - BLOCKER",
+      "www_dns": "A 162.255.119.44 (Namecheap redirect), not CNAME ghs.googlehosted.com",
+      "www_domain_mapping": "exists, CertificatePending (DNS not pointed yet)",
+      "ads_txt": "ok, one line, pub-5394062342441330",
+      "robots_txt": "Allow all",
+      "adsense_meta": "present",
+      "sitemap": "14 URLs, all 200 with title; main words 247-1844",
+      "logs_7d": "crawler hits 46x200, 11x302, 7x404 (scanner probes for .env/.git spoofing Googlebot); no 5xx",
+      "cold_start": "under 1 s"
+    }
+  },
+  "green_streak_days": [],
+  "last_review_request": null,
+  "namecheap": "2026-12-01: login page shown in Chrome, DNS not changed"
+}
