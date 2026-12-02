@@ -94,6 +94,7 @@ def run(models, games, window, sims=1000, quiet=True):
         for m in models:
             w = min(window, SLOW.get(m, window))
             targets = draws[-w:]
+            first = len(draws) - len(targets)
             rows, errors = [], []
             for i, tgt in enumerate(targets):
                 fake.as_of(tgt["draw_date"])
@@ -118,20 +119,23 @@ def run(models, games, window, sims=1000, quiet=True):
                     errors.append(f"{tgt['draw_date']}: {type(e).__name__}: {e}")
                     continue
                 actual = sorted(tgt[f"number_{k}"] for k in range(1, 7))
+                # the newest draw the model could see; a model that copies it is echoing, not predicting
+                last = sorted(draws[first + i - 1][f"number_{k}"] for k in range(1, 7))
                 rows.append({"date": tgt["draw_date"], "ticket": sorted(ticket), "actual": actual,
                              "sec": (time.time() - t0) / 2, "valid": valid(ticket, n_max),
-                             "rerun_same": rerun == sorted(ticket)})
+                             "rerun_same": rerun == sorted(ticket), "last": last})
             fake.as_of(None)
             out["games"][g][m] = score(rows, errors, draws, targets, n_max, sims)
             print(f"{g:18s} {m:16s} " + json.dumps({k: out['games'][g][m][k] for k in
-                  ('n', 'mean_error', 'random_error', 'share_random_as_good', 'sum_z', 'repeat_rate', 'rerun_same_rate', 'coverage', 'sec_mean')}),
+                  ('n', 'mean_error', 'random_error', 'share_random_as_good', 'sum_z', 'repeat_rate', 'rerun_same_rate', 'coverage', 'last_draw_overlap', 'sec_mean')}),
                   flush=True)
     for m in models:
         per = [out["games"][g][m] for g in games if out["games"][g][m]["n"]]
         if per:
             out["summary"][m] = {k: round(st.fmean(p[k] for p in per), 4) for k in
                                  ("mean_hits", "mean_error", "random_error", "share_random_as_good", "sum_z",
-                                  "repeat_rate", "rerun_same_rate", "coverage", "sec_mean")}
+                                  "repeat_rate", "rerun_same_rate", "coverage", "sec_mean", "last_draw_overlap",
+                                  "expected_hits_random")}
             out["summary"][m]["invalid"] = sum(p["invalid"] for p in per)
             out["summary"][m]["crashes"] = sum(len(p["errors"]) for p in per)
     return out
@@ -143,7 +147,7 @@ def score(rows, errors, draws, targets, n_max, sims):
     if not ok:
         return {"n": 0, "invalid": len(rows) - len(ok), "errors": errors, "mean_hits": 0, "mean_error": 0,
                 "random_error": 0, "share_random_as_good": 1, "sum_z": 0, "repeat_rate": 0, "rerun_same_rate": 0,
-                "coverage": 0, "sec_mean": 0}
+                "coverage": 0, "sec_mean": 0, "last_draw_overlap": 0, "expected_hits_random": round(36 / n_max, 4)}
     errs = [euclid(r["ticket"], r["actual"]) for r in ok]
     me = st.fmean(errs)
     base, better = [], 0
@@ -159,6 +163,7 @@ def score(rows, errors, draws, targets, n_max, sims):
         "n": len(ok), "invalid": len(rows) - len(ok), "errors": errors[:5],
         "mean_hits": round(st.fmean(len(set(r["ticket"]) & set(r["actual"])) for r in ok), 4),
         "expected_hits_random": round(36 / n_max, 4),
+        "last_draw_overlap": round(st.fmean(len(set(r["ticket"]) & set(r["last"])) for r in ok), 4),
         "mean_error": round(me, 3), "random_error": round(st.fmean(base), 3),
         "share_random_as_good": round(better / sims, 4),
         "sum_z": round((st.fmean(sum(r["ticket"]) for r in ok) - mu) / sd, 3),

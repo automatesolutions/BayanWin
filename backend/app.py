@@ -8,6 +8,7 @@ from scrapers.google_sheets_scraper import GoogleSheetsScraper
 from utils.frequency_analysis import get_hot_numbers, get_cold_numbers, get_overdue_numbers, calculate_frequency
 from utils.error_distance_calculator import calculate_all_metrics
 from utils.graph_aggregates import cooccurrence_edges, markov_ball_transitions, sankey_hot_model_votes
+from utils.draw_timing import MANILA, next_draw_date, scored_draw_for
 from utils.ttl_cache import get_or_set
 from services.apify_ingest import collect_apify_rows, start_apify_actor_run
 from services.prediction_council import run_council_report, load_latest_predictions_for_council
@@ -261,6 +262,17 @@ async def get_results(
         out['total'] = total
     return out
 
+def _next_draw_date_for(game_type: str) -> date:
+    """The draw a new prediction is for: the next 9 PM Manila draw of this game."""
+    try:
+        from jev import config as jev_config
+        cfg = jev_config.get()
+        return next_draw_date(cfg.draw_days[game_type], hour=cfg.draw_hour)
+    except Exception as e:  # config problem: still label by Manila time, never by UTC day
+        logger.warning("next draw date for %s fell back to today (Manila): %s", game_type, e)
+        return datetime.now(MANILA).date()
+
+
 def first_draw_after(pred_date: date, draw_dates_sorted: List[date], max_days: int = 7) -> Optional[date]:
     """The one draw a prediction is scored against: the first draw strictly after the
     prediction date, within max_days. Each prediction gets one accuracy row, so DRL and
@@ -357,57 +369,22 @@ async def auto_calculate_accuracy_for_new_results(
             results_with_date = [(r, d) for d, r in one_per_date.items()]
             draw_dates_sorted = sorted(d for _, d in results_with_date)
 
-            # Predictions sorted by prediction date — use bisect instead of scanning all preds per result
-            pred_dated: List[Tuple[date, Any]] = []
+            # Each prediction belongs to the first draw held (9 PM Manila) after it was made.
+            # Using created_at, not the stored date: older rows carry the server's UTC day, so
+            # a pick made after a draw had that draw's date and could be scored against a
+            # result its model had already trained on.
+            preds_by_draw: Dict[date, List[Any]] = {}
             for p in predictions:
-                td = p.get('target_draw_date')
-                if not td:
-                    ca = p.get('created_at')
-                    if ca:
-                        td = ca.split('T')[0] if 'T' in ca else ca[:10]
-                        logger.debug(
-                            "Using created_at as fallback for prediction %s: %s",
-                            p.get('id'),
-                            td,
-                        )
-                    else:
-                        continue
-                pred_date_obj = parse_date_str(td)
-                if pred_date_obj:
-                    pred_dated.append((pred_date_obj, p))
-            pred_dated.sort(key=lambda x: x[0])
-            pred_dates_sorted = [x[0] for x in pred_dated]
-            
+                td = parse_date_str(p.get('target_draw_date') or p.get('created_at'))
+                owner = scored_draw_for(p.get('created_at'), td, draw_dates_sorted)
+                if owner is not None:
+                    preds_by_draw.setdefault(owner, []).append(p)
+
             # Find matching predictions for each result
             for idx, (r, result_date_obj) in enumerate(results_with_date):
                 result_id = str(r.get('id'))
-                matching_predictions = []
-                
-                if idx < 3:
-                    logger.debug(
-                        "Processing result #%s: draw_date=%s, result_id=%s",
-                        idx + 1,
-                        result_date_obj,
-                        result_id,
-                    )
+                matching_predictions = preds_by_draw.get(result_date_obj, [])
 
-                # pred_date < result_date and within 7 calendar days => pred_date in [result-7d, result-1d]
-                window_start = result_date_obj - timedelta(days=7)
-                i_lo = bisect_left(pred_dates_sorted, window_start)
-                i_hi = bisect_left(pred_dates_sorted, result_date_obj)
-                for j in range(i_lo, i_hi):
-                    pred_date_obj, p = pred_dated[j]
-                    if first_draw_after(pred_date_obj, draw_dates_sorted) != result_date_obj:
-                        continue  # this pick belongs to an earlier draw
-                    matching_predictions.append(p)
-                    logger.debug(
-                        "Match: prediction %s (%s) → result %s (%s)",
-                        p.get('id'),
-                        pred_date_obj,
-                        result_id,
-                        result_date_obj,
-                    )
-                
                 for prediction in matching_predictions:
                     pred_id = str(prediction.get('id'))
                     
@@ -987,7 +964,7 @@ def _prediction_pipeline(
     """
     import time
 
-    target_draw_date = date.today().isoformat()
+    target_draw_date = _next_draw_date_for(game_type).isoformat()
     game_name = Config.GAMES[game_type]['name']
 
     print("=" * 80)
