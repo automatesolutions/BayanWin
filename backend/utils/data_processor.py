@@ -4,6 +4,8 @@ import numpy as np
 from typing import List, Tuple
 from services.instantdb_client import instantdb
 
+from utils.draw_dedupe import OVERFETCH, dedupe_draws
+
 def get_historical_data(game_type: str, limit: int = None) -> pd.DataFrame:
     """
     Get historical lottery data as DataFrame.
@@ -16,7 +18,10 @@ def get_historical_data(game_type: str, limit: int = None) -> pd.DataFrame:
         DataFrame with columns: draw_date, draw_number, number_1-6, jackpot, winners
     """
     # Get results from InstantDB
-    results = instantdb.get_results(game_type, limit=limit or 10000, offset=0, order_by='draw_date.desc')
+    fetch = min(limit * OVERFETCH, 10000) if limit else 10000
+    results = dedupe_draws(instantdb.get_results(game_type, limit=fetch, offset=0, order_by='draw_date.desc'))
+    if limit:
+        results = results[:limit]
     
     if not results:
         return pd.DataFrame()

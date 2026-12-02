@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from typing import List, Dict, Tuple, Optional
 from services.instantdb_client import instantdb
 from config import Config
+from utils.draw_dedupe import dedupe_draws
 
 def calculate_frequency(
     game_type: str,
@@ -24,7 +25,7 @@ def calculate_frequency(
     if preloaded_results is not None:
         results = preloaded_results
     else:
-        results = instantdb.get_results(game_type, limit=10000, offset=0)
+        results = dedupe_draws(instantdb.get_results(game_type, limit=10000, offset=0))
     
     if days_back:
         cutoff_date = (datetime.now() - timedelta(days=days_back)).date()

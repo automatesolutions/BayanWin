@@ -54,9 +54,23 @@ def test_slow_models_valid(fake, model):
     _check(_ticket(fake, model, game, fake._draws[game][-1]["draw_date"], 1), game)
 
 
-@pytest.mark.parametrize("model", ["MarkovChain", "DRL"])
+@pytest.mark.parametrize("model", ["MarkovChain", "DRL", "XGBoost"])
 def test_not_stuck(fake, model):
     game = "mega_lotto_6_45"
     cutoffs = [d["draw_date"] for d in fake._draws[game][-5:]]
     tickets = {tuple(sorted(_ticket(fake, model, game, c, 100 + i))) for i, c in enumerate(cutoffs)}
     assert len(tickets) >= 2, f"{model} returned the same ticket for 5 draws: {tickets}"
+
+
+def test_xgboost_rerun_varies(fake):
+    """Between draws the live app calls predict() again on the same trained model.
+    The old top-6 pick returned the identical ticket every time."""
+    from ml_models.xgboost_model import XGBoostModel
+    game = "lotto_6_42"
+    fake.as_of(fake._draws[game][-1]["draw_date"])
+    try:
+        m = XGBoostModel()
+        tickets = {tuple(m.predict(game)) for _ in range(4)}
+    finally:
+        fake.as_of(None)
+    assert len(tickets) >= 2, tickets

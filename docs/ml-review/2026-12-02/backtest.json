@@ -1,0 +1,924 @@
+{
+ "date": "2026-12-02",
+ "note": "Walk-forward, fixtures from the 2026-12-02 snapshot, seed 20261130; XGBoost and DRL window 20, MarkovChain 40.",
+ "runs": {
+  "XGBoost_argmax_before": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.7,
+      "expected_hits_random": 0.6207,
+      "mean_error": 28.553,
+      "random_error": 31.269,
+      "share_random_as_good": 0.151,
+      "sum_z": 0.174,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.862,
+      "sec_mean": 6.61
+     }
+    },
+    "grand_lotto_6_55": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.8,
+      "expected_hits_random": 0.6545,
+      "mean_error": 23.662,
+      "random_error": 24.24,
+      "share_random_as_good": 0.397,
+      "sum_z": -0.15,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.891,
+      "sec_mean": 3.261
+     }
+    },
+    "super_lotto_6_49": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 1.05,
+      "expected_hits_random": 0.7347,
+      "mean_error": 24.909,
+      "random_error": 22.131,
+      "share_random_as_good": 0.92,
+      "sum_z": 0.187,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.959,
+      "sec_mean": 2.975
+     }
+    },
+    "mega_lotto_6_45": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.65,
+      "expected_hits_random": 0.8,
+      "mean_error": 23.555,
+      "random_error": 21.933,
+      "share_random_as_good": 0.802,
+      "sum_z": 0.221,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.956,
+      "sec_mean": 2.696
+     }
+    },
+    "lotto_6_42": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.65,
+      "expected_hits_random": 0.8571,
+      "mean_error": 19.593,
+      "random_error": 19.805,
+      "share_random_as_good": 0.457,
+      "sum_z": 0.357,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.952,
+      "sec_mean": 2.531
+     }
+    }
+   },
+   "summary": {
+    "XGBoost": {
+     "mean_hits": 0.77,
+     "mean_error": 24.0544,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.5454,
+     "sum_z": 0.1578,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 1.0,
+     "coverage": 0.924,
+     "sec_mean": 3.6146,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  },
+  "XGBoost_sample_T1": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.6,
+      "expected_hits_random": 0.6207,
+      "mean_error": 27.746,
+      "random_error": 31.269,
+      "share_random_as_good": 0.095,
+      "sum_z": 0.1,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.897,
+      "sec_mean": 6.597
+     }
+    },
+    "grand_lotto_6_55": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.9,
+      "expected_hits_random": 0.6545,
+      "mean_error": 24.613,
+      "random_error": 24.24,
+      "share_random_as_good": 0.567,
+      "sum_z": -0.027,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.891,
+      "sec_mean": 3.247
+     }
+    },
+    "super_lotto_6_49": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.5,
+      "expected_hits_random": 0.7347,
+      "mean_error": 19.172,
+      "random_error": 22.131,
+      "share_random_as_good": 0.062,
+      "sum_z": 0.239,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.98,
+      "sec_mean": 2.978
+     }
+    },
+    "mega_lotto_6_45": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.95,
+      "expected_hits_random": 0.8,
+      "mean_error": 20.782,
+      "random_error": 21.933,
+      "share_random_as_good": 0.281,
+      "sum_z": 0.067,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.889,
+      "sec_mean": 2.691
+     }
+    },
+    "lotto_6_42": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.75,
+      "expected_hits_random": 0.8571,
+      "mean_error": 19.157,
+      "random_error": 19.805,
+      "share_random_as_good": 0.354,
+      "sum_z": 0.119,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.929,
+      "sec_mean": 2.538
+     }
+    }
+   },
+   "summary": {
+    "XGBoost": {
+     "mean_hits": 0.74,
+     "mean_error": 22.294,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.2718,
+     "sum_z": 0.0996,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 0.0,
+     "coverage": 0.9172,
+     "sec_mean": 3.6102,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  },
+  "XGBoost_sample_shape_T1": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.55,
+      "expected_hits_random": 0.6207,
+      "mean_error": 29.46,
+      "random_error": 31.269,
+      "share_random_as_good": 0.246,
+      "sum_z": -0.018,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.879,
+      "sec_mean": 6.581
+     }
+    },
+    "grand_lotto_6_55": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.65,
+      "expected_hits_random": 0.6545,
+      "mean_error": 20.518,
+      "random_error": 24.24,
+      "share_random_as_good": 0.047,
+      "sum_z": 0.015,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.927,
+      "sec_mean": 3.236
+     }
+    },
+    "super_lotto_6_49": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.85,
+      "expected_hits_random": 0.7347,
+      "mean_error": 18.303,
+      "random_error": 22.131,
+      "share_random_as_good": 0.01,
+      "sum_z": 0.002,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.898,
+      "sec_mean": 2.979
+     }
+    },
+    "mega_lotto_6_45": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.7,
+      "expected_hits_random": 0.8,
+      "mean_error": 19.52,
+      "random_error": 21.933,
+      "share_random_as_good": 0.096,
+      "sum_z": 0.04,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.956,
+      "sec_mean": 2.68
+     }
+    },
+    "lotto_6_42": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.6,
+      "expected_hits_random": 0.8571,
+      "mean_error": 17.372,
+      "random_error": 19.805,
+      "share_random_as_good": 0.063,
+      "sum_z": 0.006,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.929,
+      "sec_mean": 2.54
+     }
+    }
+   },
+   "summary": {
+    "XGBoost": {
+     "mean_hits": 0.67,
+     "mean_error": 21.0346,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.0924,
+     "sum_z": 0.009,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 0.0,
+     "coverage": 0.9178,
+     "sec_mean": 3.6032,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  },
+  "XGBoost_sample_shape_T1.5": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.85,
+      "expected_hits_random": 0.6207,
+      "mean_error": 29.696,
+      "random_error": 31.269,
+      "share_random_as_good": 0.277,
+      "sum_z": -0.034,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.914,
+      "sec_mean": 2.456
+     }
+    },
+    "grand_lotto_6_55": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.6,
+      "expected_hits_random": 0.6545,
+      "mean_error": 20.41,
+      "random_error": 24.24,
+      "share_random_as_good": 0.041,
+      "sum_z": 0.008,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.891,
+      "sec_mean": 2.682
+     }
+    },
+    "super_lotto_6_49": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.65,
+      "expected_hits_random": 0.7347,
+      "mean_error": 19.003,
+      "random_error": 22.131,
+      "share_random_as_good": 0.048,
+      "sum_z": 0.005,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.939,
+      "sec_mean": 2.134
+     }
+    },
+    "mega_lotto_6_45": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.75,
+      "expected_hits_random": 0.8,
+      "mean_error": 17.975,
+      "random_error": 21.933,
+      "share_random_as_good": 0.01,
+      "sum_z": 0.037,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.911,
+      "sec_mean": 1.923
+     }
+    },
+    "lotto_6_42": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.75,
+      "expected_hits_random": 0.8571,
+      "mean_error": 16.364,
+      "random_error": 19.805,
+      "share_random_as_good": 0.016,
+      "sum_z": 0.006,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.976,
+      "sec_mean": 1.794
+     }
+    }
+   },
+   "summary": {
+    "XGBoost": {
+     "mean_hits": 0.72,
+     "mean_error": 20.6896,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.0784,
+     "sum_z": 0.0044,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 0.0,
+     "coverage": 0.9262,
+     "sec_mean": 2.1978,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  },
+  "XGBoost_sample_shape_T2.5_shipped": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.8,
+      "expected_hits_random": 0.6207,
+      "mean_error": 26.712,
+      "random_error": 31.269,
+      "share_random_as_good": 0.04,
+      "sum_z": -0.042,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.845,
+      "sec_mean": 2.489
+     }
+    },
+    "grand_lotto_6_55": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 1.05,
+      "expected_hits_random": 0.6545,
+      "mean_error": 20.237,
+      "random_error": 24.24,
+      "share_random_as_good": 0.039,
+      "sum_z": 0.011,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.909,
+      "sec_mean": 2.702
+     }
+    },
+    "super_lotto_6_49": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.8,
+      "expected_hits_random": 0.7347,
+      "mean_error": 19.697,
+      "random_error": 22.131,
+      "share_random_as_good": 0.107,
+      "sum_z": -0.006,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.939,
+      "sec_mean": 2.127
+     }
+    },
+    "mega_lotto_6_45": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.6,
+      "expected_hits_random": 0.8,
+      "mean_error": 19.437,
+      "random_error": 21.933,
+      "share_random_as_good": 0.088,
+      "sum_z": -0.012,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.956,
+      "sec_mean": 1.931
+     }
+    },
+    "lotto_6_42": {
+     "XGBoost": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.85,
+      "expected_hits_random": 0.8571,
+      "mean_error": 17.886,
+      "random_error": 19.805,
+      "share_random_as_good": 0.123,
+      "sum_z": 0.001,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 1.0,
+      "sec_mean": 1.786
+     }
+    }
+   },
+   "summary": {
+    "XGBoost": {
+     "mean_hits": 0.82,
+     "mean_error": 20.7938,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.0794,
+     "sum_z": -0.0096,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 0.0,
+     "coverage": 0.9298,
+     "sec_mean": 2.207,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  },
+  "MarkovChain_DRL_old_flags": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.55,
+      "expected_hits_random": 0.6207,
+      "mean_error": 31.791,
+      "random_error": 29.037,
+      "share_random_as_good": 0.939,
+      "sum_z": -0.895,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.966,
+      "sec_mean": 0.231
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.7,
+      "expected_hits_random": 0.6207,
+      "mean_error": 40.105,
+      "random_error": 31.269,
+      "share_random_as_good": 1.0,
+      "sum_z": -0.498,
+      "repeat_rate": 0.316,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.5,
+      "sec_mean": 0.782
+     }
+    },
+    "grand_lotto_6_55": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.75,
+      "expected_hits_random": 0.6545,
+      "mean_error": 30.612,
+      "random_error": 26.55,
+      "share_random_as_good": 0.989,
+      "sum_z": -0.93,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.05,
+      "coverage": 0.982,
+      "sec_mean": 0.256
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.45,
+      "expected_hits_random": 0.6545,
+      "mean_error": 44.034,
+      "random_error": 24.24,
+      "share_random_as_good": 1.0,
+      "sum_z": -2.451,
+      "repeat_rate": 0.737,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.309,
+      "sec_mean": 0.766
+     }
+    },
+    "super_lotto_6_49": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.7,
+      "expected_hits_random": 0.7347,
+      "mean_error": 23.656,
+      "random_error": 21.545,
+      "share_random_as_good": 0.935,
+      "sum_z": -1.003,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.939,
+      "sec_mean": 0.248
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 1.0,
+      "expected_hits_random": 0.7347,
+      "mean_error": 26.036,
+      "random_error": 22.131,
+      "share_random_as_good": 0.973,
+      "sum_z": -0.87,
+      "repeat_rate": 0.368,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.449,
+      "sec_mean": 0.799
+     }
+    },
+    "mega_lotto_6_45": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.85,
+      "expected_hits_random": 0.8,
+      "mean_error": 24.394,
+      "random_error": 21.521,
+      "share_random_as_good": 0.989,
+      "sum_z": -1.055,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 1.0,
+      "sec_mean": 0.255
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.7,
+      "expected_hits_random": 0.8,
+      "mean_error": 20.185,
+      "random_error": 21.933,
+      "share_random_as_good": 0.168,
+      "sum_z": -0.31,
+      "repeat_rate": 0.421,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.622,
+      "sec_mean": 0.756
+     }
+    },
+    "lotto_6_42": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.7,
+      "expected_hits_random": 0.8571,
+      "mean_error": 23.145,
+      "random_error": 18.854,
+      "share_random_as_good": 1.0,
+      "sum_z": -1.168,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.05,
+      "coverage": 0.976,
+      "sec_mean": 0.235
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 1.15,
+      "expected_hits_random": 0.8571,
+      "mean_error": 19.275,
+      "random_error": 19.805,
+      "share_random_as_good": 0.385,
+      "sum_z": 0.644,
+      "repeat_rate": 0.053,
+      "rerun_same_rate": 1.0,
+      "coverage": 0.69,
+      "sec_mean": 0.65
+     }
+    }
+   },
+   "summary": {
+    "MarkovChain": {
+     "mean_hits": 0.71,
+     "mean_error": 26.7196,
+     "random_error": 23.5014,
+     "share_random_as_good": 0.9704,
+     "sum_z": -1.0102,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 0.02,
+     "coverage": 0.9726,
+     "sec_mean": 0.245,
+     "invalid": 0,
+     "crashes": 0
+    },
+    "DRL": {
+     "mean_hits": 0.8,
+     "mean_error": 29.927,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.7052,
+     "sum_z": -0.697,
+     "repeat_rate": 0.379,
+     "rerun_same_rate": 1.0,
+     "coverage": 0.514,
+     "sec_mean": 0.7506,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  },
+  "MarkovChain_DRL_current": {
+   "seed": 20261130,
+   "window": 40,
+   "games": {
+    "ultra_lotto_6_58": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.65,
+      "expected_hits_random": 0.6207,
+      "mean_error": 30.083,
+      "random_error": 29.037,
+      "share_random_as_good": 0.736,
+      "sum_z": -0.112,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.983,
+      "sec_mean": 0.223
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.55,
+      "expected_hits_random": 0.6207,
+      "mean_error": 37.635,
+      "random_error": 31.269,
+      "share_random_as_good": 0.993,
+      "sum_z": -0.751,
+      "repeat_rate": 0.053,
+      "rerun_same_rate": 0.1,
+      "coverage": 0.569,
+      "sec_mean": 0.779
+     }
+    },
+    "grand_lotto_6_55": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.725,
+      "expected_hits_random": 0.6545,
+      "mean_error": 25.725,
+      "random_error": 26.55,
+      "share_random_as_good": 0.294,
+      "sum_z": 0.004,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.05,
+      "coverage": 1.0,
+      "sec_mean": 0.252
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.65,
+      "expected_hits_random": 0.6545,
+      "mean_error": 24.103,
+      "random_error": 24.24,
+      "share_random_as_good": 0.482,
+      "sum_z": -0.485,
+      "repeat_rate": 0.053,
+      "rerun_same_rate": 0.15,
+      "coverage": 0.727,
+      "sec_mean": 0.776
+     }
+    },
+    "super_lotto_6_49": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.525,
+      "expected_hits_random": 0.7347,
+      "mean_error": 22.271,
+      "random_error": 21.545,
+      "share_random_as_good": 0.701,
+      "sum_z": -0.141,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 1.0,
+      "sec_mean": 0.247
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.8,
+      "expected_hits_random": 0.7347,
+      "mean_error": 24.052,
+      "random_error": 22.131,
+      "share_random_as_good": 0.843,
+      "sum_z": -0.072,
+      "repeat_rate": 0.105,
+      "rerun_same_rate": 0.1,
+      "coverage": 0.878,
+      "sec_mean": 0.794
+     }
+    },
+    "mega_lotto_6_45": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.95,
+      "expected_hits_random": 0.8,
+      "mean_error": 21.951,
+      "random_error": 21.521,
+      "share_random_as_good": 0.636,
+      "sum_z": -0.245,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.0,
+      "coverage": 0.956,
+      "sec_mean": 0.257
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.6,
+      "expected_hits_random": 0.8,
+      "mean_error": 22.336,
+      "random_error": 21.933,
+      "share_random_as_good": 0.601,
+      "sum_z": -0.696,
+      "repeat_rate": 0.053,
+      "rerun_same_rate": 0.05,
+      "coverage": 0.889,
+      "sec_mean": 0.759
+     }
+    },
+    "lotto_6_42": {
+     "MarkovChain": {
+      "n": 40,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 0.675,
+      "expected_hits_random": 0.8571,
+      "mean_error": 18.804,
+      "random_error": 18.854,
+      "share_random_as_good": 0.507,
+      "sum_z": -0.363,
+      "repeat_rate": 0.0,
+      "rerun_same_rate": 0.05,
+      "coverage": 1.0,
+      "sec_mean": 0.236
+     },
+     "DRL": {
+      "n": 20,
+      "invalid": 0,
+      "errors": [],
+      "mean_hits": 1.15,
+      "expected_hits_random": 0.8571,
+      "mean_error": 20.193,
+      "random_error": 19.805,
+      "share_random_as_good": 0.599,
+      "sum_z": 0.35,
+      "repeat_rate": 0.053,
+      "rerun_same_rate": 0.05,
+      "coverage": 0.905,
+      "sec_mean": 0.657
+     }
+    }
+   },
+   "summary": {
+    "MarkovChain": {
+     "mean_hits": 0.705,
+     "mean_error": 23.7668,
+     "random_error": 23.5014,
+     "share_random_as_good": 0.5748,
+     "sum_z": -0.1714,
+     "repeat_rate": 0.0,
+     "rerun_same_rate": 0.02,
+     "coverage": 0.9878,
+     "sec_mean": 0.243,
+     "invalid": 0,
+     "crashes": 0
+    },
+    "DRL": {
+     "mean_hits": 0.75,
+     "mean_error": 25.6638,
+     "random_error": 23.8756,
+     "share_random_as_good": 0.7036,
+     "sum_z": -0.3308,
+     "repeat_rate": 0.0634,
+     "rerun_same_rate": 0.09,
+     "coverage": 0.7936,
+     "sec_mean": 0.753,
+     "invalid": 0,
+     "crashes": 0
+    }
+   }
+  }
+ }
+}
