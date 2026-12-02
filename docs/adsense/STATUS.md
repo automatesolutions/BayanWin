@@ -2,6 +2,21 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-02
+
+- **AdSense:** Needs attention. Reason: "Site down or unavailable" (unchanged, last updated 2026-11-27). ads.txt Authorized. Policy center: no current issues. Review requests used up; next allowed **2026-12-04**.
+- **Checks (all green, first green day):**
+  - `https://bayanwin.net/` 200 in ~0.4 s for Mediapartners-Google (both strings), AdsBot-Google and Googlebot.
+  - `http://bayanwin.net/` 302 to `https://bayanwin.net/`.
+  - **`https://www.bayanwin.net/` now 301 to `https://bayanwin.net/` in ~0.26 s for every agent. The blocker is fixed.**
+  - `http://www.bayanwin.net/` 302 to `https://www.bayanwin.net/`, then 301 to the apex.
+  - DNS: `www` is CNAME `ghs.googlehosted.com`. Cloud Run mapping `www.bayanwin.net` Ready, certificate provisioned 2026-12-01 06:03 UTC.
+  - ads.txt, robots.txt, `google-adsense-account` meta: ok. Sitemap: 14 URLs, all 200 with a title and 247-1844 words in `<main>`.
+  - Logs (7 days): crawler hits 72x200, 6x301, 19x302; the 7 crawler 404s are scanner probes (`/.env`, `/.git/config`). No 5xx.
+- **Fix:** none needed in code. The Namecheap `www` CNAME (changed 2026-12-01) is live.
+- **Review:** not requested. Not allowed until 2026-12-04, and only one green day so far (need two on different days).
+- **Next:** 2026-12-03 run checks again (second green day). If still green, the 2026-12-04 run requests the review.
+
 ## 2026-12-01
 
 - **AdSense:** Needs attention. Reason: "Site down or unavailable". Ownership verified. Last updated 2026-11-27. Review requests used up; next allowed **2026-12-04**.
