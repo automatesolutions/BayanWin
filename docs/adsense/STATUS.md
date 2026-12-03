@@ -2,6 +2,21 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-03
+
+- **AdSense:** Needs attention. Reason: "Site down or unavailable" (unchanged, last updated 2026-11-27). ads.txt Authorized. Ownership verified. No Request review button; AdSense says try again from **2026-12-04**.
+- **Checks (all green, second green day):**
+  - `https://bayanwin.net/` 200 in 0.37-0.55 s for Mediapartners-Google (both strings), AdsBot-Google and Googlebot.
+  - `http://bayanwin.net/` 302 to `https://bayanwin.net/`.
+  - `https://www.bayanwin.net/` 301 to `https://bayanwin.net/` in ~0.25-0.32 s for every agent.
+  - `http://www.bayanwin.net/` 302 to `https://www.bayanwin.net/`, then 301 to the apex.
+  - DNS: `www` is CNAME `ghs.googlehosted.com`. Cloud Run mapping Ready, certificate provisioned.
+  - ads.txt, robots.txt, `google-adsense-account` meta: ok. Sitemap: 14 URLs, all 200 with a title and 250-1847 words in `<main>`.
+  - Logs (7 days): crawler hits 94x200, 12x301, 28x302, 7x404 (scanner probes). No 5xx.
+- **Fix:** none needed.
+- **Review:** not requested. Not allowed until 2026-12-04. Green on 2026-12-02 and 2026-12-03, so the stability condition now holds.
+- **Next:** 2026-12-04 run: if checks are still green and the Request review button shows, request the review once.
+
 ## 2026-12-02
 
 - **AdSense:** Needs attention. Reason: "Site down or unavailable" (unchanged, last updated 2026-11-27). ads.txt Authorized. Policy center: no current issues. Review requests used up; next allowed **2026-12-04**.
