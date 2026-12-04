@@ -2,6 +2,22 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-04
+
+- **AdSense:** Needs attention. Reason: "Site down or unavailable" (unchanged, last updated 2026-11-27). Ownership verified. Policy center: no current issues. The sites table now shows ads.txt **Not found** (was Authorized); the live `/ads.txt` is correct and returns 200, so this looks like an AdSense re-crawl lag.
+- **No Request review button yet.** The page still says "You can try again from Dec 4, 2026". The run was at 09:08 Manila, which is still 3 Dec in Pacific time, so Google has not opened it yet.
+- **Checks (all green, third green day):**
+  - `https://bayanwin.net/` 200 in 0.37-0.78 s for Mediapartners-Google (both strings), AdsBot-Google and Googlebot.
+  - `http://bayanwin.net/` 302 to `https://bayanwin.net/`.
+  - `https://www.bayanwin.net/` 301 to `https://bayanwin.net/` in ~0.26-0.35 s for every agent.
+  - `http://www.bayanwin.net/` 302 to `https://www.bayanwin.net/`, then 301 to the apex.
+  - DNS: `www` is CNAME `ghs.googlehosted.com`. Cloud Run mapping Ready, certificate provisioned.
+  - ads.txt, robots.txt, `google-adsense-account` meta: ok. Sitemap: 14 URLs, all 200 with a title and 247-1844 words in `<main>`.
+  - Logs (7 days): crawler hits 119x200, 19x301, 33x302, 7x404 (scanner probes). No 5xx.
+- **Fix:** none needed.
+- **Review:** not requested. Condition 1 fails: no Request review button yet. Conditions 2-4 hold.
+- **Next:** 2026-12-05 run: if checks are still green and the button shows, request the review once.
+
 ## 2026-12-03
 
 - **AdSense:** Needs attention. Reason: "Site down or unavailable" (unchanged, last updated 2026-11-27). ads.txt Authorized. Ownership verified. No Request review button; AdSense says try again from **2026-12-04**.

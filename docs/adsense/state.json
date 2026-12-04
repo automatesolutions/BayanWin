@@ -1,16 +1,17 @@
 {
-  "last_run": "2026-12-03",
+  "last_run": "2026-12-04",
   "adsense": {
     "approval_status": "Needs attention",
     "status_detail": "Your site isn't ready to show ads",
     "reason": "Site down or unavailable",
     "reason_text": "We found that your site was down or unavailable. We suggest that you check your application to see if there was a typo in the URL you submitted. When your site is operational, you can resubmit your application.",
-    "ads_txt": "Authorized",
+    "ads_txt": "Not found (AdSense sites table; live file is served 200 and correct)",
     "ownership": "Verified",
     "last_updated": "2026-11-27",
     "review_allowed_from": "2026-12-04",
     "request_review_button": false,
-    "policy_center": "No current issues"
+    "policy_center": "No current issues",
+    "throttle_text": "You can't request a review for your site just yet because you've reached the limit for site review attempts. You can try again from Dec 4, 2026. (Seen 2026-12-04 09:08 Manila = 2026-12-03 17:08 PST)"
   },
   "checks": {
     "2026-12-01": {
@@ -57,11 +58,27 @@
       "sitemap": "14 URLs, all 200 with title; main words 250-1847",
       "logs_7d": "crawler hits 94x200, 12x301, 28x302, 7x404 (scanner probes); no 5xx",
       "cold_start": "under 1 s"
+    },
+    "2026-12-04": {
+      "all_green": true,
+      "apex_https": "200 (0.37-0.78 s) for all four Google agents",
+      "apex_http": "302 -> https://bayanwin.net/",
+      "www_http": "302 -> https://www.bayanwin.net/ (then 301 -> apex)",
+      "www_https": "301 -> https://bayanwin.net/ (~0.26-0.35 s) for all agents",
+      "www_dns": "CNAME ghs.googlehosted.com",
+      "www_domain_mapping": "Ready, CertificateProvisioned 2026-12-01T06:03Z",
+      "ads_txt": "ok, one line, pub-5394062342441330 (http and www redirect to it)",
+      "robots_txt": "Allow all",
+      "adsense_meta": "present",
+      "sitemap": "14 URLs, all 200 with title; main words 247-1844",
+      "logs_7d": "crawler hits 119x200, 19x301, 33x302, 7x404 (scanner probes); no 5xx",
+      "cold_start": "under 1 s"
     }
   },
   "green_streak_days": [
     "2026-12-02",
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-04"
   ],
   "last_review_request": null,
   "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)"
