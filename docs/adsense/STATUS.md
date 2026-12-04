@@ -2,6 +2,14 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-04 (second run, 23:30 Manila, requested by Jonel)
+
+- **Review requested.** It was Dec 4 in Pacific time, and the site page showed **Request review**. All 4 conditions held: (1) button open; (2) green on 2026-12-02, 12-03, 12-04 and again now; (3) both www variants 301 to `https://bayanwin.net/`; (4) no earlier request. Ticked "I confirm I have fixed the issues", clicked Request review once.
+- **AdSense now:** **Getting ready**, "Getting your site ready to show ads", "Review requested".
+- **Checks now:** apex https 200 in 0.39-0.92 s for all four Google agents; http 302 to https; `https://www` 301 to the apex; `http://www` 302 then 301; DNS `www` CNAME to Google; ads.txt, robots.txt and meta ok; 14 sitemap URLs 200 with titles and 247-1844 words; no frontend 5xx in 7 days.
+- **Fix:** none needed.
+- **Next:** daily runs only watch (no new request while Getting ready) and keep the site up. Reviews usually take days to a few weeks.
+
 ## 2026-12-04
 
 - **AdSense:** Needs attention. Reason: "Site down or unavailable" (unchanged, last updated 2026-11-27). Ownership verified. Policy center: no current issues. The sites table now shows ads.txt **Not found** (was Authorized); the live `/ads.txt` is correct and returns 200, so this looks like an AdSense re-crawl lag.

@@ -1,8 +1,8 @@
 {
   "last_run": "2026-12-04",
   "adsense": {
-    "approval_status": "Needs attention",
-    "status_detail": "Your site isn't ready to show ads",
+    "approval_status": "Getting ready",
+    "status_detail": "Getting your site ready to show ads",
     "reason": "Site down or unavailable",
     "reason_text": "We found that your site was down or unavailable. We suggest that you check your application to see if there was a typo in the URL you submitted. When your site is operational, you can resubmit your application.",
     "ads_txt": "Not found (AdSense sites table; live file is served 200 and correct)",
@@ -11,7 +11,7 @@
     "review_allowed_from": "2026-12-04",
     "request_review_button": false,
     "policy_center": "No current issues",
-    "throttle_text": "You can't request a review for your site just yet because you've reached the limit for site review attempts. You can try again from Dec 4, 2026. (Seen 2026-12-04 09:08 Manila = 2026-12-03 17:08 PST)"
+    "throttle_text": "Review requested 2026-12-04 23:3x Manila (07:3x PST Dec 4). Page now shows 'Review requested'."
   },
   "checks": {
     "2026-12-01": {
@@ -72,7 +72,8 @@
       "adsense_meta": "present",
       "sitemap": "14 URLs, all 200 with title; main words 247-1844",
       "logs_7d": "crawler hits 119x200, 19x301, 33x302, 7x404 (scanner probes); no 5xx",
-      "cold_start": "under 1 s"
+      "cold_start": "under 1 s",
+      "recheck_2330_manila": "all green again: apex https 200 (0.39-0.92 s) x4 agents; http 302 -> https; www https 301 -> apex; www http 302 -> https www -> 301; ads.txt ok; robots allow; meta present; 14 sitemap URLs 200, titled, 247-1844 words; no frontend 5xx in 7 days"
     }
   },
   "green_streak_days": [
@@ -80,6 +81,6 @@
     "2026-12-03",
     "2026-12-04"
   ],
-  "last_review_request": null,
+  "last_review_request": "2026-12-04",
   "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)"
 }
