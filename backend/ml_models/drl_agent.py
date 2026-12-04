@@ -33,8 +33,14 @@ logger = logging.getLogger(__name__)
 # FINAL_PICK_TEMPERATURE: the final ticket is sampled from the top candidates with
 #   softmax(score / T). 0 = always the single best score (old behaviour, which returned
 #   the same ticket on every run until a new draw arrived).
+# SHAPE_SCORE_SCALED (2026-12-04): the sum check in the final pick used the raw probability
+#   of the exact sum (at most ~0.01), so 0.3 x that barely moved the score and the pick was
+#   almost pure Q-value. Scaled, the most common sum scores 1.0 and rare sums score near 0.
+# PICK_CANDIDATES: how many top-Q actions the final pick chooses from (was 10).
 ISOLATE_TICKET_RNG = True
 FINAL_PICK_TEMPERATURE = 0.1
+SHAPE_SCORE_SCALED = True
+PICK_CANDIDATES = 30
 
 
 def _numbers_to_deltas(numbers: List[int]) -> np.ndarray:
@@ -353,7 +359,12 @@ class DRLAgent:
     def _mc_validation_score(self, numbers: List[int], histogram: Dict) -> float:
         """Score prediction by Monte Carlo histogram frequency."""
         s = sum(numbers)
-        return histogram.get(s, 0) if histogram else 0.5
+        if not histogram:
+            return 0.5
+        p = histogram.get(s, 0)
+        if SHAPE_SCORE_SCALED:
+            return p / max(histogram.values())
+        return p
     
     def _warm_start_load(self, game_type: str) -> bool:
         """Load warm start weights if available."""
@@ -485,7 +496,7 @@ class DRLAgent:
         q_values = self._get_q_values(self.model, state, stochastic=False)
         
         if self.params.get('use_monte_carlo_validation', True):
-            n_top = self.params.get('mc_top_candidates', 10)
+            n_top = PICK_CANDIDATES if SHAPE_SCORE_SCALED else self.params.get('mc_top_candidates', 10)
             cfg_mc = int(getattr(Config, 'DRL_MC_VALIDATION_SAMPLES', 0) or 0)
             n_samples = cfg_mc if cfg_mc > 0 else int(self.params.get('mc_validation_samples', 5000))
             n_samples = max(500, min(n_samples, 50_000))

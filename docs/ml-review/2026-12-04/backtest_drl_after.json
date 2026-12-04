@@ -1,0 +1,113 @@
+{
+ "seed": 20261130,
+ "window": 20,
+ "games": {
+  "ultra_lotto_6_58": {
+   "DRL": {
+    "n": 20,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.55,
+    "expected_hits_random": 0.6207,
+    "last_draw_overlap": 0.65,
+    "mean_error": 31.128,
+    "random_error": 30.936,
+    "share_random_as_good": 0.532,
+    "sum_z": -0.004,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.1,
+    "coverage": 0.776,
+    "sec_mean": 0.347
+   }
+  },
+  "grand_lotto_6_55": {
+   "DRL": {
+    "n": 20,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.5,
+    "expected_hits_random": 0.6545,
+    "last_draw_overlap": 0.7,
+    "mean_error": 20.106,
+    "random_error": 24.456,
+    "share_random_as_good": 0.017,
+    "sum_z": -0.066,
+    "repeat_rate": 0.053,
+    "rerun_same_rate": 0.05,
+    "coverage": 0.855,
+    "sec_mean": 0.377
+   }
+  },
+  "super_lotto_6_49": {
+   "DRL": {
+    "n": 20,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.7,
+    "expected_hits_random": 0.7347,
+    "last_draw_overlap": 0.75,
+    "mean_error": 19.5,
+    "random_error": 22.063,
+    "share_random_as_good": 0.074,
+    "sum_z": -0.003,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.0,
+    "coverage": 0.755,
+    "sec_mean": 0.416
+   }
+  },
+  "mega_lotto_6_45": {
+   "DRL": {
+    "n": 20,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.65,
+    "expected_hits_random": 0.8,
+    "last_draw_overlap": 0.9,
+    "mean_error": 22.625,
+    "random_error": 22.432,
+    "share_random_as_good": 0.548,
+    "sum_z": -0.414,
+    "repeat_rate": 0.053,
+    "rerun_same_rate": 0.05,
+    "coverage": 0.911,
+    "sec_mean": 0.434
+   }
+  },
+  "lotto_6_42": {
+   "DRL": {
+    "n": 20,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.65,
+    "expected_hits_random": 0.8571,
+    "last_draw_overlap": 0.9,
+    "mean_error": 18.685,
+    "random_error": 19.907,
+    "share_random_as_good": 0.241,
+    "sum_z": -0.172,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.05,
+    "coverage": 0.929,
+    "sec_mean": 0.445
+   }
+  }
+ },
+ "summary": {
+  "DRL": {
+   "mean_hits": 0.61,
+   "mean_error": 22.4088,
+   "random_error": 23.9588,
+   "share_random_as_good": 0.2824,
+   "sum_z": -0.1318,
+   "repeat_rate": 0.0212,
+   "rerun_same_rate": 0.05,
+   "coverage": 0.8452,
+   "sec_mean": 0.4038,
+   "last_draw_overlap": 0.78,
+   "expected_hits_random": 0.7334,
+   "invalid": 0,
+   "crashes": 0
+  }
+ }
+}
