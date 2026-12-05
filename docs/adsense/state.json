@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-04",
+  "last_run": "2026-12-05",
   "adsense": {
     "approval_status": "Getting ready",
     "status_detail": "Getting your site ready to show ads",
@@ -11,7 +11,7 @@
     "review_allowed_from": "2026-12-04",
     "request_review_button": false,
     "policy_center": "No current issues",
-    "throttle_text": "Review requested 2026-12-04 23:3x Manila (07:3x PST Dec 4). Page now shows 'Review requested'."
+    "throttle_text": "Review requested 2026-12-04; 2026-12-05 site page shows 'Verify site ownership' and 'Review requested', both ticked."
   },
   "checks": {
     "2026-12-01": {
@@ -74,12 +74,28 @@
       "logs_7d": "crawler hits 119x200, 19x301, 33x302, 7x404 (scanner probes); no 5xx",
       "cold_start": "under 1 s",
       "recheck_2330_manila": "all green again: apex https 200 (0.39-0.92 s) x4 agents; http 302 -> https; www https 301 -> apex; www http 302 -> https www -> 301; ads.txt ok; robots allow; meta present; 14 sitemap URLs 200, titled, 247-1844 words; no frontend 5xx in 7 days"
+    },
+    "2026-12-05": {
+      "all_green": true,
+      "apex_https": "200 (0.39-0.92 s) for all four Google agents",
+      "apex_http": "302 -> https://bayanwin.net/",
+      "www_http": "302 -> https://www.bayanwin.net/ (then 301 -> apex)",
+      "www_https": "301 -> https://bayanwin.net/ (~0.25-0.34 s) for all agents",
+      "www_dns": "CNAME ghs.googlehosted.com",
+      "www_domain_mapping": "Ready, CertificateProvisioned 2026-12-01T06:03Z",
+      "ads_txt": "ok, one line, pub-5394062342441330",
+      "robots_txt": "Allow all",
+      "adsense_meta": "present",
+      "sitemap": "14 URLs, all 200 with title; main words 247-1844",
+      "logs_7d": "crawler hits 168x200, 36x301, 72x302, 7x404 (scanner probes); no 5xx",
+      "cold_start": "under 1 s"
     }
   },
   "green_streak_days": [
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
   ],
   "last_review_request": "2026-12-04",
   "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)"

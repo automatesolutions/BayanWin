@@ -2,6 +2,14 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-05
+
+- **AdSense:** **Getting ready**, "Getting your site ready to show ads". Site page: Verify site ownership ✓, Review requested ✓ (requested 2026-12-04). Policy center: no current issues.
+- **Checks (all green, fourth green day):** apex https 200 in 0.39-0.92 s for all four Google agents; http 302 to https; `https://www` 301 to the apex; `http://www` 302 then 301; DNS `www` CNAME to Google, mapping Ready; ads.txt, robots.txt and meta ok; 14 sitemap URLs 200 with titles and 247-1844 words; crawler logs 7 days: 168x200, 36x301, 72x302, 7x404 (scanner probes), no frontend 5xx.
+- **Fix:** none needed.
+- **Review:** not requested; one is already in progress (Getting ready).
+- **Next:** keep watching daily until AdSense shows Ready.
+
 ## 2026-12-04 (second run, 23:30 Manila, requested by Jonel)
 
 - **Review requested.** It was Dec 4 in Pacific time, and the site page showed **Request review**. All 4 conditions held: (1) button open; (2) green on 2026-12-02, 12-03, 12-04 and again now; (3) both www variants 301 to `https://bayanwin.net/`; (4) no earlier request. Ticked "I confirm I have fixed the issues", clicked Request review once.
