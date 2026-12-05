@@ -1,17 +1,18 @@
 {
   "last_run": "2026-12-05",
   "adsense": {
-    "approval_status": "Getting ready",
-    "status_detail": "Getting your site ready to show ads",
+    "approval_status": "Needs attention",
+    "status_detail": "Your site isn't ready to show ads",
     "reason": "Site down or unavailable",
     "reason_text": "We found that your site was down or unavailable. We suggest that you check your application to see if there was a typo in the URL you submitted. When your site is operational, you can resubmit your application.",
     "ads_txt": "Not found (AdSense sites table; live file is served 200 and correct)",
     "ownership": "Verified",
     "last_updated": "2026-11-27",
-    "review_allowed_from": "2026-12-04",
+    "review_allowed_from": "2026-12-19",
     "request_review_button": false,
     "policy_center": "No current issues",
-    "throttle_text": "Review requested 2026-12-04; 2026-12-05 site page shows 'Verify site ownership' and 'Review requested', both ticked."
+    "throttle_text": "You can't request a review for your site just yet because you've reached the limit for site review attempts. You can try again from Dec 19, 2026.",
+    "last_review_result": "2026-12-05: rejected, Site down or unavailable"
   },
   "checks": {
     "2026-12-01": {
@@ -92,11 +93,14 @@
     }
   },
   "green_streak_days": [
-    "2026-12-02",
-    "2026-12-03",
-    "2026-12-04",
     "2026-12-05"
   ],
   "last_review_request": "2026-12-04",
-  "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)"
+  "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)",
+  "root_cause_2026_12_05": "AdSense crawler (Mediapartners-Google, 74.125.216.x) requested http://www.bayanwin.net/ 30+ times on 2026-12-04 17:15-19:03 UTC, followed the same-host http->https hop, stopped at the 301 to the apex, never reached a page.",
+  "fix_2026_12_05": {
+    "commit": "0b64872",
+    "revision": "lof-frontend-00037-jot",
+    "change": "nginx serves www with 200 (no cross-host 301); canonical stays apex; e2e/adsense.spec.ts"
+  }
 }

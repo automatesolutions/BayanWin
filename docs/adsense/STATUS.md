@@ -10,6 +10,15 @@ Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 - **Review:** not requested; one is already in progress (Getting ready).
 - **Next:** keep watching daily until AdSense shows Ready.
 
+## 2026-12-05
+
+- **AdSense:** review came back **rejected**: Needs attention, "Site down or unavailable" again. Next request allowed from **2026-12-19**.
+- **Cause found (Cloud Run logs):** the real AdSense crawler (`Mediapartners-Google` from `74.125.216.x`) requested `http://www.bayanwin.net/` 30+ times between 2026-12-04 17:15 and 19:03 UTC. It followed Cloud Run's http->https hop to `https://www.bayanwin.net/`, then **stopped at our 301 to `https://bayanwin.net/`**. It never requested the apex, so it never saw a page. Our curl checks follow every redirect, which is why they were green.
+- **Fix:** `frontend/nginx.conf` no longer redirects www; www serves the same pages with 200. Every page's canonical tag already points to `https://bayanwin.net`. New `e2e/adsense.spec.ts` (11 tests) fails if www or the apex stops answering 200 itself. Commit 0b64872, Cloud Run **lof-frontend-00037-jot**.
+- **Checks after deploy:** `https://www` 200, `http://www` 302 to `https://www` then 200, apex 200, ads.txt 200 on both hosts. E2E adsense 11/11, site 1/1.
+- **Skill updated:** step 2 now checks without following redirects and reads the crawler's own requests in the logs.
+- **Next:** daily checks build the green streak (it restarts today with the new setup), and confirm in the logs that the AdSense crawler gets 200s. Request the review once on or after 2026-12-19.
+
 ## 2026-12-04 (second run, 23:30 Manila, requested by Jonel)
 
 - **Review requested.** It was Dec 4 in Pacific time, and the site page showed **Request review**. All 4 conditions held: (1) button open; (2) green on 2026-12-02, 12-03, 12-04 and again now; (3) both www variants 301 to `https://bayanwin.net/`; (4) no earlier request. Ticked "I confirm I have fixed the issues", clicked Request review once.
