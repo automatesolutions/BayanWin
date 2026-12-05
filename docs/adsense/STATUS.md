@@ -2,15 +2,7 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
-## 2026-12-05
-
-- **AdSense:** **Getting ready**, "Getting your site ready to show ads". Site page: Verify site ownership ✓, Review requested ✓ (requested 2026-12-04). Policy center: no current issues.
-- **Checks (all green, fourth green day):** apex https 200 in 0.39-0.92 s for all four Google agents; http 302 to https; `https://www` 301 to the apex; `http://www` 302 then 301; DNS `www` CNAME to Google, mapping Ready; ads.txt, robots.txt and meta ok; 14 sitemap URLs 200 with titles and 247-1844 words; crawler logs 7 days: 168x200, 36x301, 72x302, 7x404 (scanner probes), no frontend 5xx.
-- **Fix:** none needed.
-- **Review:** not requested; one is already in progress (Getting ready).
-- **Next:** keep watching daily until AdSense shows Ready.
-
-## 2026-12-05
+## 2026-12-05 (later: review rejected, fix deployed)
 
 - **AdSense:** review came back **rejected**: Needs attention, "Site down or unavailable" again. Next request allowed from **2026-12-19**.
 - **Cause found (Cloud Run logs):** the real AdSense crawler (`Mediapartners-Google` from `74.125.216.x`) requested `http://www.bayanwin.net/` 30+ times between 2026-12-04 17:15 and 19:03 UTC. It followed Cloud Run's http->https hop to `https://www.bayanwin.net/`, then **stopped at our 301 to `https://bayanwin.net/`**. It never requested the apex, so it never saw a page. Our curl checks follow every redirect, which is why they were green.
@@ -18,6 +10,14 @@ Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 - **Checks after deploy:** `https://www` 200, `http://www` 302 to `https://www` then 200, apex 200, ads.txt 200 on both hosts. E2E adsense 11/11, site 1/1.
 - **Skill updated:** step 2 now checks without following redirects and reads the crawler's own requests in the logs.
 - **Next:** daily checks build the green streak (it restarts today with the new setup), and confirm in the logs that the AdSense crawler gets 200s. Request the review once on or after 2026-12-19.
+
+## 2026-12-05 (09:00 run, before the rejection arrived)
+
+- **AdSense:** **Getting ready**, "Getting your site ready to show ads". Site page: Verify site ownership ✓, Review requested ✓ (requested 2026-12-04). Policy center: no current issues.
+- **Checks (all green, fourth green day):** apex https 200 in 0.39-0.92 s for all four Google agents; http 302 to https; `https://www` 301 to the apex; `http://www` 302 then 301; DNS `www` CNAME to Google, mapping Ready; ads.txt, robots.txt and meta ok; 14 sitemap URLs 200 with titles and 247-1844 words; crawler logs 7 days: 168x200, 36x301, 72x302, 7x404 (scanner probes), no frontend 5xx.
+- **Fix:** none needed.
+- **Review:** not requested; one is already in progress (Getting ready).
+- **Next:** keep watching daily until AdSense shows Ready.
 
 ## 2026-12-04 (second run, 23:30 Manila, requested by Jonel)
 
