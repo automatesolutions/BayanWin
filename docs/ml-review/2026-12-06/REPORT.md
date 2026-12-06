@@ -95,7 +95,10 @@ already deduped). New test `test_stats_reads_count_each_draw_once`.
 
 ## 5. Tests and deploy
 
-See the email / CHANGELOG for SHA and revision.
+Unit 102/102 passed (1 new). Backtest: not re-run (no model code changed). E2E: api.spec 8/8 on the
+candidate; site.spec + adsense.spec 12/12 on https://bayanwin.net after the switch.
+Commit 5277dcd, Cloud Run lof-backend-00027-xiz at 100%. Candidate check: Ultra stats now
+1,660 draws from 2015-01-03 (was 5,000 from 2017-01-27). Frontend unchanged.
 
 ## 6. Next week queue
 
