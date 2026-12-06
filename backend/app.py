@@ -9,6 +9,7 @@ from utils.frequency_analysis import get_hot_numbers, get_cold_numbers, get_over
 from utils.error_distance_calculator import calculate_all_metrics
 from utils.graph_aggregates import cooccurrence_edges, markov_ball_transitions, sankey_hot_model_votes
 from utils.draw_timing import MANILA, next_draw_date, scored_draw_for
+from utils.draw_dedupe import get_unique_results
 from utils.ttl_cache import get_or_set
 from services.apify_ingest import collect_apify_rows, start_apify_actor_run
 from services.prediction_council import run_council_report, load_latest_predictions_for_council
@@ -1584,9 +1585,8 @@ async def get_statistics(game_type: str = Path(..., description="Game type ident
 
     def _compute() -> Dict[str, Any]:
         cap = int(getattr(Config, "STATS_RESULTS_LIMIT", 5000))
-        all_results = instantdb.get_results(
-            game_type, limit=cap, offset=0, order_by='draw_date.desc'
-        )
+        # Distinct draws only: InstantDB holds up to 9 copies of some old draws.
+        all_results = get_unique_results(game_type, limit=cap, order_by='draw_date.desc')
         hot_numbers = get_hot_numbers(game_type, top_n=20, preloaded_results=all_results)
         cold_numbers = get_cold_numbers(game_type, bottom_n=20, preloaded_results=all_results)
         overdue_numbers = get_overdue_numbers(game_type, preloaded_results=all_results)
@@ -1629,7 +1629,7 @@ async def get_gaussian_distribution(game_type: str = Path(..., description="Game
 
     def _compute() -> Dict[str, Any]:
         cap = int(getattr(Config, "STATS_RESULTS_LIMIT", 5000))
-        all_results = instantdb.get_results(game_type, limit=cap, offset=0, order_by='draw_date.asc')
+        all_results = get_unique_results(game_type, limit=cap, order_by='draw_date.asc')
 
         distribution_data = []
         for result in all_results:

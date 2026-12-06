@@ -27,3 +27,20 @@ def dedupe_draws(rows: List[Dict]) -> List[Dict]:
         seen.add(k)
         out.append(r)
     return out
+
+
+# Most raw rows any reader asks InstantDB for (the same cap the models use).
+MAX_RAW_ROWS = 10000
+
+
+def get_unique_results(game_type: str, limit: int, order_by: str = "draw_date.desc") -> List[Dict]:
+    """Read draws for stats pages: up to `limit` distinct draws, duplicates dropped.
+
+    Reads min(limit * OVERFETCH, MAX_RAW_ROWS) raw rows, like get_historical_data, so the
+    stats pages count the same draws the models train on.
+    """
+    from services.instantdb_client import instantdb
+
+    fetch = min(max(limit, 1) * OVERFETCH, MAX_RAW_ROWS)
+    rows = dedupe_draws(instantdb.get_results(game_type, limit=fetch, offset=0, order_by=order_by))
+    return rows[:limit]

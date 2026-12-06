@@ -40,3 +40,28 @@ def test_historical_data_and_frequency_ignore_copies(monkeypatch):
     assert len(df) == 50
     assert list(df["draw_date"]) == list(clean_df["draw_date"])
     assert calculate_frequency(g) == clean_freq
+
+
+def test_stats_reads_count_each_draw_once(monkeypatch):
+    """/api/stats and the gaussian summary read distinct draws, like the models."""
+    fake = install()
+    g = "lotto_6_42"
+    real = fake.get_results
+
+    def with_copies(game_type, limit=50, offset=0, order_by="draw_date.desc"):
+        rows = real(game_type, limit=10000, offset=offset, order_by=order_by)
+        tripled = []
+        for r in rows:
+            tripled += [r, dict(r, id=r["id"] + "-a"), dict(r, id=r["id"] + "-b")]
+        return tripled[:limit]
+
+    from utils.draw_dedupe import get_unique_results
+    from utils.gaussian_summary import draw_sums_from_results
+    clean = get_unique_results(g, limit=5000)
+    clean_sums = draw_sums_from_results(g)
+    from services import instantdb_client
+    monkeypatch.setattr(instantdb_client.instantdb, "get_results", with_copies)
+    rows = get_unique_results(g, limit=5000)
+    assert [r["id"] for r in rows] == [r["id"] for r in clean]
+    assert draw_sums_from_results(g) == clean_sums
+    assert len(get_unique_results(g, limit=40)) == 40

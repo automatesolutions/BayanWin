@@ -5,14 +5,14 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-from services.instantdb_client import instantdb
+from utils.draw_dedupe import get_unique_results
 
 
 def _collect_sums_and_products(
     game_type: str, limit: int = 10000, order_by: str = "draw_date.asc"
 ) -> Tuple[List[int], List[int]]:
     """One DB read: per-draw sum and product of six winning numbers."""
-    rows = instantdb.get_results(game_type, limit=limit, offset=0, order_by=order_by)
+    rows = get_unique_results(game_type, limit=limit, order_by=order_by)
     sums: List[int] = []
     products: List[int] = []
     for result in rows:
