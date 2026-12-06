@@ -2,6 +2,16 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-06
+
+- **AdSense:** Needs attention, "Site down or unavailable" (the 2026-12-05 rejection, updated Dec 5 6:09 PM PST). Sites table shows ads.txt "Not found"; the live file is correct. No Request review button: "You can try again from Dec 19, 2026".
+- **Checks (all green, second green day on the new setup, without following redirects):** `https://bayanwin.net/` and `https://www.bayanwin.net/` both 200 in 0.37-0.42 s for all four Google agents; `http://` of each host 302 to `https://` of the same host. DNS `www` CNAME to Google, mapping Ready. ads.txt (both hosts), robots.txt and meta ok. 14 sitemap URLs 200 with titles and 247-1844 words. Logs 7 days: 212x200, 36x301, 82x302, 8x404 (scanner probes), no frontend 5xx. Live revision lof-frontend-00037-jot.
+- **Crawler's own path:** no AdSense crawler visit from Google IPs since the fix went live, so its view of the new www 200 is not confirmed yet.
+- **Fix:** none needed.
+- **Review:** not requested. Not allowed until 2026-12-19 (condition 1), and condition 3 still needs a crawler 200 in the logs. Streak condition holds (12-05, 12-06).
+- **Email:** not sent; `BAYANWIN_REPORT_EMAIL` is empty.
+- **Next:** keep checking daily; request once on or after 2026-12-19 if everything still holds.
+
 ## 2026-12-05 (later: review rejected, fix deployed)
 
 - **AdSense:** review came back **rejected**: Needs attention, "Site down or unavailable" again. Next request allowed from **2026-12-19**.
