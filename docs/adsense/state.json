@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-06",
+  "last_run": "2026-12-07",
   "adsense": {
     "approval_status": "Needs attention",
     "status_detail": "Your site isn't ready to show ads",
@@ -107,11 +107,29 @@
       "logs_7d": "crawler hits 212x200, 36x301, 82x302, 8x404 (scanner probes); no frontend 5xx",
       "cold_start": "under 1 s",
       "live_revision": "lof-frontend-00037-jot"
+    },
+    "2026-12-07": {
+      "all_green": true,
+      "apex_https": "200 (0.40-0.92 s) for all four Google agents, no redirect",
+      "apex_http": "302 -> https://bayanwin.net/ (same host)",
+      "www_https": "200 (0.39-0.48 s) for all four Google agents, no redirect",
+      "www_http": "302 -> https://www.bayanwin.net/ (same host)",
+      "www_dns": "CNAME ghs.googlehosted.com",
+      "www_domain_mapping": "bayanwin.net and www.bayanwin.net mapped to lof-frontend",
+      "ads_txt": "ok, one line, pub-5394062342441330; 200 on www too",
+      "robots_txt": "Allow all",
+      "adsense_meta": "present",
+      "sitemap": "14 URLs, all 200 with title; main words 247-1844",
+      "crawler_own_path": "still no Mediapartners-Google hits from Google IPs since the 2026-12-05 fix; all hits since then are this PC's own checks",
+      "logs_7d": "crawler-UA hits 261x200, 36x301, 95x302, 4x404 (scanner probes); no frontend 5xx",
+      "cold_start": "under 1 s",
+      "live_revision": "lof-frontend-00037-jot"
     }
   },
   "green_streak_days": [
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-07"
   ],
   "last_review_request": "2026-12-04",
   "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)",
