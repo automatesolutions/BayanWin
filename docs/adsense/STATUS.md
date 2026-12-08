@@ -2,6 +2,16 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-08
+
+- **AdSense:** not read today: Claude in Chrome was not connected. Last known (2026-12-07): Needs attention, "Site down or unavailable", review allowed from 2026-12-19.
+- **Checks (all green, fourth green day, without following redirects):** `https://bayanwin.net/` and `https://www.bayanwin.net/` both 200 in 0.39-0.44 s for all four Google agents; `http://` of each host 302 to `https://` of the same host. DNS `www` CNAME to Google, both domain mappings present. ads.txt (both hosts), robots.txt and meta ok. 14 sitemap URLs 200 with titles and 250-1847 words. Logs 7 days: 268x200, 36x301, 95x302, 1x404 (scanner probe), no frontend 5xx. Live revision lof-frontend-00037-jot.
+- **Crawler's own path:** still no AdSense crawler visit from Google IPs since the fix; every Mediapartners hit since 2026-12-05 is from our own checks.
+- **Fix:** none needed.
+- **Review:** not requested. Not allowed until 2026-12-19 (condition 1, last known); condition 3 still waits on a real crawler 200. Streak holds (12-05 to 12-08).
+- **Email:** not sent; `BAYANWIN_REPORT_EMAIL` is empty.
+- **Next:** keep checking daily; request once on or after 2026-12-19 if everything still holds. Keep Chrome open with the Claude extension connected so the run can read AdSense.
+
 ## 2026-12-07
 
 - **AdSense:** Needs attention, "Site down or unavailable" (unchanged, updated Dec 5 6:09 PM PST). Sites table shows ads.txt "Not found"; the live file is correct. No Request review button: "You can try again from Dec 19, 2026".
