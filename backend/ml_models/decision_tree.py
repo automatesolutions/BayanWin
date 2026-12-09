@@ -19,6 +19,13 @@ from utils.data_processor import get_historical_data
 from utils.frequency_analysis import calculate_frequency, get_overdue_numbers
 from config import Config
 
+# Tunables (weekly ML review). The Monte Carlo pick used the 1st-99th percentile sum
+# range, so its tickets had the shape of random tickets. Candidates are now kept only
+# when their sum is in the middle PICK_SUM_PCT band of real draws. The wide guard rails
+# (sum_min/sum_max) still define the sum buckets used as features. Shape calibration
+# only; it does not change the odds of any number being drawn.
+PICK_SUM_PCT = (25, 75)
+
 
 def _numbers_to_deltas(numbers: List[int]) -> np.ndarray:
     """Convert sorted numbers to delta (spacing) representation."""
@@ -48,6 +55,7 @@ class DecisionTreeModel:
         self.transition_matrix = None
         self.sum_min = None
         self.sum_max = None
+        self.pick_sum_band = None
         self.cluster_centers_ = None
         self.feature_size = None
         self.is_trained = False
@@ -158,6 +166,7 @@ class DecisionTreeModel:
             self.sum_min = max(21, int(np.mean(sums)) - 50)
             self.sum_max = min(6 * self.max_number - 15, int(np.mean(sums)) + 50)
         
+        self.pick_sum_band = tuple(int(round(np.percentile(sums, p))) for p in PICK_SUM_PCT)
         frequency = calculate_frequency(game_type)
         _, self.transition_matrix = self._build_markov_transitions(df, self.max_number)
         
@@ -306,8 +315,7 @@ class DecisionTreeModel:
         """Monte Carlo (Ulam) prediction: generate candidates, filter by guard rails.
         Uses temperature and uniform prior for diverse sampling vs XGBoost."""
         max_number = self.max_number
-        sum_min = self.sum_min or 100
-        sum_max = self.sum_max or 250
+        sum_min, sum_max = self.pick_sum_band or (self.sum_min or 100, self.sum_max or 250)
         default_mc = int(self.params.get('mc_candidates', 100_000))
         n_candidates = int(os.getenv('DECISION_TREE_MC_CANDIDATES', str(default_mc)))
         n_candidates = max(5_000, min(n_candidates, 500_000))

@@ -25,6 +25,12 @@ except ImportError:
 # real first numbers keeps ticket sums in line with real draws. It does not change
 # the odds of any number being drawn.
 FIRST_NUMBER_FROM_HISTORY = True
+# The first number and the gaps are sampled independently, so their sum can land far
+# outside what real draws look like (e.g. 79 or 244 in Ultra 6/58). Resample the pair up
+# to SUM_BAND_TRIES times until the ticket sum falls inside the middle of the historical
+# sum range (SUM_BAND_PCT percentiles). Shape calibration only; no effect on the odds.
+SUM_BAND_PCT = (25, 75)
+SUM_BAND_TRIES = 40
 
 
 def numbers_to_deltas(numbers: Tuple[int, ...]) -> Tuple[int, ...]:
@@ -167,6 +173,8 @@ class MarkovChainModel:
         self.state_to_numbers = None
         # Counts of the smallest number in each historical draw
         self.first_number_counts = None
+        # (low, high) ticket-sum band from history, see SUM_BAND_PCT
+        self.sum_band = None
         # All observed delta states
         self.states = None
         # Latent space: PCA model, scaler, cluster assignments
@@ -265,6 +273,8 @@ class MarkovChainModel:
         for idx in range(len(df)):
             first_counts[self._get_numbers_from_row(df.iloc[idx])[0]] += 1
         self.first_number_counts = first_counts
+        sums = [sum(self._get_numbers_from_row(df.iloc[i])) for i in range(len(df))]
+        self.sum_band = tuple(float(np.percentile(sums, p)) for p in SUM_BAND_PCT)
         self.state_to_numbers = dict(state_to_numbers_map)
         
         # Latent space: PCA + KMeans on delta sequences
@@ -333,6 +343,32 @@ class MarkovChainModel:
         w = self.first_number_counts[1:max_start + 1] + 0.5  # light smoothing
         return int(np.random.choice(np.arange(1, max_start + 1), p=w / w.sum()))
     
+    def _sample_in_sum_band(self, mean_d: Tuple, std_d: Tuple) -> Optional[List[int]]:
+        """Up to SUM_BAND_TRIES (gaps, first number) samples; the first valid ticket whose sum
+        is inside self.sum_band, else the valid one with the sum nearest the band, else None."""
+        if self.sum_band is None or not FIRST_NUMBER_FROM_HISTORY:
+            return None
+        lo, hi = self.sum_band
+        best, best_gap = None, float('inf')
+        for _ in range(SUM_BAND_TRIES):
+            deltas = self._sample_from_distribution(mean_d, std_d)
+            first = self._sample_first_number(deltas)
+            if not first:
+                continue
+            try:
+                t = sorted(deltas_to_numbers(deltas, self.max_number, first - 1))
+            except Exception:
+                continue
+            if len(t) != 6 or len(set(t)) != 6 or not all(1 <= n <= self.max_number for n in t):
+                continue
+            s = sum(t)
+            gap = 0.0 if lo <= s <= hi else min(abs(s - lo), abs(s - hi))
+            if gap == 0.0:
+                return [int(n) for n in t]
+            if gap < best_gap:
+                best, best_gap = [int(n) for n in t], gap
+        return best
+
     def predict(self, game_type: str) -> List[int]:
         """
         Generate prediction using Delta System + Probabilistic states.
@@ -369,9 +405,13 @@ class MarkovChainModel:
             chosen_next = next_states[idx][1]
             mean_d, std_d = chosen_next['mean'], chosen_next['std']
             
-            # Sample deltas from N(μ, σ)
+            # Sample deltas from N(μ, σ) and the first number; keep a pair whose ticket
+            # sum is inside the historical middle band (see SUM_BAND_PCT).
+            banded = self._sample_in_sum_band(mean_d, std_d)
+            if banded is not None:
+                return banded
             sampled_deltas = self._sample_from_distribution(mean_d, std_d)
-            
+
             # Place the gaps: first number from history, else the old fixed offsets
             first = self._sample_first_number(sampled_deltas)
             offsets = ([first - 1] if first else []) + list(range(0, min(10, self.max_number)))
