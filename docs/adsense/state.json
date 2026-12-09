@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-08",
+  "last_run": "2026-12-09",
   "adsense": {
     "approval_status": "Needs attention",
     "status_detail": "Your site isn't ready to show ads",
@@ -10,10 +10,9 @@
     "last_updated": "2026-12-05 18:09 PST",
     "review_allowed_from": "2026-12-19",
     "request_review_button": false,
-    "policy_center": "Site page: Site down or unavailable (same text)",
+    "policy_center": "Site page: \"We found some policy violations\" -> Site down or unavailable (unchanged)",
     "throttle_text": "You can't request a review for your site just yet because you've reached the limit for site review attempts. You can try again from Dec 19, 2026.",
-    "last_review_result": "2026-12-05: rejected, Site down or unavailable",
-    "read_note_2026_12_08": "Not read: Claude in Chrome not connected; values above are from 2026-12-07"
+    "last_review_result": "2026-12-05: rejected, Site down or unavailable"
   },
   "checks": {
     "2026-12-01": {
@@ -142,13 +141,31 @@
       "logs_7d": "crawler-UA hits 268x200, 36x301, 95x302, 1x404 (scanner probe); no frontend 5xx",
       "cold_start": "under 1 s",
       "live_revision": "lof-frontend-00037-jot"
+    },
+    "2026-12-09": {
+      "all_green": true,
+      "apex_https": "200 (0.39-0.96 s) for all four Google agents, no redirect",
+      "apex_http": "302 -> https://bayanwin.net/ (same host)",
+      "www_https": "200 (0.40-0.48 s) for all four Google agents, no redirect",
+      "www_http": "302 -> https://www.bayanwin.net/ (same host)",
+      "www_dns": "CNAME ghs.googlehosted.com",
+      "www_domain_mapping": "bayanwin.net and www.bayanwin.net mapped to lof-frontend",
+      "ads_txt": "ok, one line, pub-5394062342441330; 200 on www too",
+      "robots_txt": "Allow all",
+      "adsense_meta": "present",
+      "sitemap": "14 URLs, all 200 with title; main words 247-1844",
+      "crawler_own_path": "no Mediapartners-Google hits from Google IPs since the 2026-12-05 fix; Googlebot (66.249.75.x, 2026-12-06) fetched www pages/assets and got 200s",
+      "logs_7d": "crawler-UA hits 278x200, 30x301, 95x302, 1x404 (scanner probe); no frontend 5xx",
+      "cold_start": "under 1 s",
+      "live_revision": "lof-frontend-00037-jot"
     }
   },
   "green_streak_days": [
     "2026-12-05",
     "2026-12-06",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
   ],
   "last_review_request": "2026-12-04",
   "namecheap": "2026-12-01: www changed to CNAME ghs.googlehosted.com. (confirmed live 2026-12-02)",
