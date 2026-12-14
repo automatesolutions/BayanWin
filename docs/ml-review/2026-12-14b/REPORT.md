@@ -54,7 +54,12 @@ Hits 51 → 46 on those 67 tickets: noise (any ticket expects 36/N), not a reaso
 
 ## Tests and deploy
 
-(filled in after deploy)
+- Unit: 111/111 passed (5 new in `tests/ml/test_miro_diversity.py`).
+- E2E: api.spec 8/8 on the candidate; a dry-run Ultra predict on the candidate gave Miro (vote
+  path) at most 3 numbers shared with any model. The LLM path only runs on real predictions,
+  which this skill never makes; the guard is the same function for both paths.
+- site.spec + adsense.spec 12/12 on https://bayanwin.net after the switch.
+- Commit 1306c71. Cloud Run lof-backend-00033-lah at 100% (was 00031-rav).
 
 ## Next
 
