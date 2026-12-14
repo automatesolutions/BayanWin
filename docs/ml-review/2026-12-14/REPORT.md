@@ -102,7 +102,11 @@ New test `tests/ml/test_nash_hot_swap.py` fails on the old swap and passes on th
 
 ## 5. Tests and deploy
 
-(filled in after deploy)
+- Unit: 106/106 passed (1 new: `test_nash_hot_swap.py`, which fails on the old swap).
+- Backtest: `backtest_nash_before/after.json` (40 draws) and `_w150.json` (150 draws), see §4.
+- E2E: api.spec 8/8 on the candidate (dry-run predict on Grand and Mega, all six models valid);
+  site.spec + adsense.spec 12/12 on https://bayanwin.net after the traffic switch.
+- Commit 68e4416. Cloud Run lof-backend-00031-rav at 100% (was 00029-vil). Frontend unchanged.
 
 ## 6. Next week queue
 
