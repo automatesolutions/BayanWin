@@ -1,0 +1,113 @@
+{
+ "seed": 20261130,
+ "window": 150,
+ "games": {
+  "ultra_lotto_6_58": {
+   "NashHotFilter": {
+    "n": 150,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.62,
+    "expected_hits_random": 0.6207,
+    "last_draw_overlap": 0.6867,
+    "mean_error": 26.117,
+    "random_error": 27.82,
+    "share_random_as_good": 0.025,
+    "sum_z": -0.226,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.0,
+    "coverage": 0.897,
+    "sec_mean": 0.011
+   }
+  },
+  "grand_lotto_6_55": {
+   "NashHotFilter": {
+    "n": 150,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.7133,
+    "expected_hits_random": 0.6545,
+    "last_draw_overlap": 0.8,
+    "mean_error": 23.605,
+    "random_error": 26.104,
+    "share_random_as_good": 0.001,
+    "sum_z": 0.101,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.0,
+    "coverage": 0.909,
+    "sec_mean": 0.012
+   }
+  },
+  "super_lotto_6_49": {
+   "NashHotFilter": {
+    "n": 150,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.6933,
+    "expected_hits_random": 0.7347,
+    "last_draw_overlap": 0.7,
+    "mean_error": 21.007,
+    "random_error": 22.71,
+    "share_random_as_good": 0.006,
+    "sum_z": -0.91,
+    "repeat_rate": 0.154,
+    "rerun_same_rate": 0.153,
+    "coverage": 0.204,
+    "sec_mean": 0.007
+   }
+  },
+  "mega_lotto_6_45": {
+   "NashHotFilter": {
+    "n": 150,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.6733,
+    "expected_hits_random": 0.8,
+    "last_draw_overlap": 0.8067,
+    "mean_error": 20.861,
+    "random_error": 21.265,
+    "share_random_as_good": 0.273,
+    "sum_z": 0.1,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.0,
+    "coverage": 0.889,
+    "sec_mean": 0.013
+   }
+  },
+  "lotto_6_42": {
+   "NashHotFilter": {
+    "n": 150,
+    "invalid": 0,
+    "errors": [],
+    "mean_hits": 0.86,
+    "expected_hits_random": 0.8571,
+    "last_draw_overlap": 0.84,
+    "mean_error": 18.42,
+    "random_error": 19.567,
+    "share_random_as_good": 0.025,
+    "sum_z": -0.083,
+    "repeat_rate": 0.0,
+    "rerun_same_rate": 0.0,
+    "coverage": 0.929,
+    "sec_mean": 0.014
+   }
+  }
+ },
+ "summary": {
+  "NashHotFilter": {
+   "mean_hits": 0.712,
+   "mean_error": 22.002,
+   "random_error": 23.4932,
+   "share_random_as_good": 0.066,
+   "sum_z": -0.2036,
+   "repeat_rate": 0.0308,
+   "rerun_same_rate": 0.0306,
+   "coverage": 0.7656,
+   "sec_mean": 0.0114,
+   "last_draw_overlap": 0.7667,
+   "expected_hits_random": 0.7334,
+   "invalid": 0,
+   "crashes": 0
+  }
+ }
+}

@@ -12,6 +12,12 @@ from typing import List, Tuple
 from utils.frequency_analysis import calculate_frequency, get_hot_numbers, get_cold_numbers
 from config import Config
 
+# Hot swap keeps the replaced number's side (low = 1..N//2, high = the rest) as well as its
+# parity, so the ticket keeps its 3-low/3-high balance. Without this, a cold high number
+# could be swapped for a hot low one; in Ultra 6/58 the top-20 hot numbers average 23
+# (all numbers: 29.5), so tickets ran low (live sum z -0.35, 2026-12-14).
+HOT_SWAP_KEEP_SIDE = True
+
 
 # User-provided Nash equilibrium smart wheel for 6/49 (Super Lotto)
 # Each ticket has 3-low/3-high balance (3 from 1-24, 3 from 25-49)
@@ -133,10 +139,10 @@ def _sample_hot_weighted_ticket(game_type: str) -> List[int]:
 def _apply_hot_filter_to_ticket(ticket: List[int], game_type: str,
                                 replace_count: int = 2) -> List[int]:
     """
-    Hybrid: Replace coldest numbers in ticket with hot alternatives (same parity).
-    Keeps 3-even/3-odd balance.
+    Hybrid: Replace coldest numbers in ticket with hot alternatives (same parity and,
+    with HOT_SWAP_KEEP_SIDE, same low/high half). Keeps 3-even/3-odd and 3-low/3-high balance.
     """
-    freq = calculate_frequency(game_type)
+    mid = Config.GAMES[game_type]['max_number'] // 2
     cold = set(n for n, _ in get_cold_numbers(game_type, bottom_n=15))
     hot = set(n for n, _ in get_hot_numbers(game_type, top_n=20))
 
@@ -152,6 +158,8 @@ def _apply_hot_filter_to_ticket(ticket: List[int], game_type: str,
         if n in cold:
             need_odd = (n % 2 == 1)
             pool = [x for x in hot if x not in result and (x % 2 == 1) == need_odd]
+            if HOT_SWAP_KEEP_SIDE:
+                pool = [x for x in pool if (x <= mid) == (n <= mid)]
             if pool:
                 odd_probs, even_probs = _get_frequency_probabilities(game_type)
                 probs_dict = odd_probs if need_odd else even_probs

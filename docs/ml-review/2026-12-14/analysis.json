@@ -1,0 +1,3326 @@
+{
+ "date": "2026-12-14",
+ "previous_report": "2026-12-09",
+ "games": {
+  "ultra_lotto_6_58": {
+   "name": "Ultra Lotto 6/58",
+   "game": {
+    "draws": 1664,
+    "first_draw": "2015-01-03",
+    "last_draw": "2026-12-13",
+    "uniformity_chi2": 40.8,
+    "uniformity_p": 0.9481,
+    "sum_mean": 175.99,
+    "sum_std": 40.44,
+    "odd_mean": 3.004,
+    "low_mean": 3.019,
+    "consec_mean": 0.498,
+    "hot10": [
+     2,
+     5,
+     6,
+     13,
+     14,
+     19,
+     22,
+     25,
+     34,
+     43
+    ],
+    "expected_hits_random": 0.6207,
+    "hot10_last100_hits_next_draw": 1.041,
+    "hot10_expected_if_random": 1.034
+   },
+   "models": {
+    "AnomalyDetection": {
+     "tickets": 35,
+     "scored": 34,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 14,
+     "made_after_labelled_draw": 7,
+     "mean_hits": 0.676,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.3597,
+     "hit_distribution": {
+      "0": 16,
+      "1": 13,
+      "2": 5,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 17.1,
+      "1": 13.1,
+      "2": 3.41,
+      "3": 0.37,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 23.224,
+     "random_error_mean": 26.479,
+     "error_share_random_as_good": 0.0305,
+     "ticket_sum_mean": 175.49,
+     "ticket_sum_z_vs_history": -0.012,
+     "odd_mean": 3.371,
+     "low_mean": 3.029,
+     "consec_mean": 0.229,
+     "hot10_share": 0.157,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.07,
+     "numbers_used": 56,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       4,
+       11
+      ],
+      [
+       5,
+       9
+      ],
+      [
+       56,
+       7
+      ],
+      [
+       45,
+       7
+      ],
+      [
+       14,
+       6
+      ],
+      [
+       47,
+       6
+      ],
+      [
+       53,
+       6
+      ],
+      [
+       37,
+       6
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.588,
+     "first_ticket": "2026-11-17T07:08:46.415395",
+     "last_ticket": "2026-12-13T15:40:22.760458",
+     "delta_vs_previous": {
+      "mean_hits": -0.055,
+      "mean_error_distance": 0.558,
+      "error_share_random_as_good": -0.001,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.01
+     }
+    },
+    "DRL": {
+     "tickets": 36,
+     "scored": 35,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 14,
+     "made_after_labelled_draw": 7,
+     "mean_hits": 0.571,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.6945,
+     "hit_distribution": {
+      "0": 19,
+      "1": 12,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 17.6,
+      "1": 13.48,
+      "2": 3.51,
+      "3": 0.38,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 27.307,
+     "random_error_mean": 26.512,
+     "error_share_random_as_good": 0.683,
+     "ticket_sum_mean": 163.06,
+     "ticket_sum_z_vs_history": -0.32,
+     "odd_mean": 3.222,
+     "low_mean": 3.139,
+     "consec_mean": 0.694,
+     "hot10_share": 0.148,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.286,
+     "mean_jaccard_to_previous": 0.321,
+     "numbers_used": 52,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       15,
+       13
+      ],
+      [
+       10,
+       12
+      ],
+      [
+       30,
+       12
+      ],
+      [
+       32,
+       12
+      ],
+      [
+       49,
+       11
+      ],
+      [
+       5,
+       11
+      ],
+      [
+       33,
+       10
+      ],
+      [
+       17,
+       9
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.943,
+     "first_ticket": "2026-11-17T07:08:18.743312",
+     "last_ticket": "2026-12-13T15:41:18.945886",
+     "delta_vs_previous": {
+      "mean_hits": -0.096,
+      "mean_error_distance": 1.187,
+      "error_share_random_as_good": 0.244,
+      "identical_to_previous_ticket_rate": -0.071,
+      "hot10_share": -0.007
+     }
+    },
+    "DecisionTree": {
+     "tickets": 32,
+     "scored": 31,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 13,
+     "made_after_labelled_draw": 6,
+     "mean_hits": 0.516,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.8266,
+     "hit_distribution": {
+      "0": 20,
+      "1": 6,
+      "2": 5,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 15.59,
+      "1": 11.94,
+      "2": 3.11,
+      "3": 0.34,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 27.211,
+     "random_error_mean": 26.441,
+     "error_share_random_as_good": 0.67,
+     "ticket_sum_mean": 176.22,
+     "ticket_sum_z_vs_history": 0.006,
+     "odd_mean": 2.719,
+     "low_mean": 3.0,
+     "consec_mean": 0.469,
+     "hot10_share": 0.229,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.063,
+     "numbers_used": 53,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       6,
+       7
+      ],
+      [
+       14,
+       7
+      ],
+      [
+       18,
+       6
+      ],
+      [
+       20,
+       6
+      ],
+      [
+       23,
+       6
+      ],
+      [
+       55,
+       6
+      ],
+      [
+       43,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.677,
+     "first_ticket": "2026-11-17T07:09:01.191186",
+     "last_ticket": "2026-12-13T15:40:43.163606",
+     "delta_vs_previous": {
+      "mean_hits": 0.038,
+      "mean_error_distance": -0.525,
+      "error_share_random_as_good": -0.08,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.004
+     }
+    },
+    "MarkovChain": {
+     "tickets": 36,
+     "scored": 35,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 14,
+     "made_after_labelled_draw": 7,
+     "mean_hits": 0.771,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.1297,
+     "hit_distribution": {
+      "0": 14,
+      "1": 15,
+      "2": 6,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 17.6,
+      "1": 13.48,
+      "2": 3.51,
+      "3": 0.38,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 30.63,
+     "random_error_mean": 26.534,
+     "error_share_random_as_good": 0.9895,
+     "ticket_sum_mean": 146.61,
+     "ticket_sum_z_vs_history": -0.726,
+     "odd_mean": 3.389,
+     "low_mean": 3.806,
+     "consec_mean": 0.583,
+     "hot10_share": 0.19,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.089,
+     "numbers_used": 56,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       1,
+       17
+      ],
+      [
+       17,
+       7
+      ],
+      [
+       24,
+       7
+      ],
+      [
+       14,
+       7
+      ],
+      [
+       37,
+       7
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       25,
+       6
+      ],
+      [
+       42,
+       6
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.4,
+     "first_ticket": "2026-11-17T07:07:15.233865",
+     "last_ticket": "2026-12-13T15:40:25.349878",
+     "delta_vs_previous": {
+      "mean_hits": -0.044,
+      "mean_error_distance": -1.556,
+      "error_share_random_as_good": -0.008,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.012
+     }
+    },
+    "Miro": {
+     "tickets": 37,
+     "scored": 36,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 14,
+     "made_after_labelled_draw": 7,
+     "mean_hits": 0.417,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.9719,
+     "hit_distribution": {
+      "0": 21,
+      "1": 15,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 18.11,
+      "1": 13.87,
+      "2": 3.61,
+      "3": 0.39,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 24.579,
+     "random_error_mean": 26.529,
+     "error_share_random_as_good": 0.132,
+     "ticket_sum_mean": 163.95,
+     "ticket_sum_z_vs_history": -0.298,
+     "odd_mean": 2.703,
+     "low_mean": 3.351,
+     "consec_mean": 0.135,
+     "hot10_share": 0.59,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.275,
+     "numbers_used": 42,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       22,
+       29
+      ],
+      [
+       14,
+       25
+      ],
+      [
+       43,
+       24
+      ],
+      [
+       10,
+       12
+      ],
+      [
+       5,
+       12
+      ],
+      [
+       34,
+       10
+      ],
+      [
+       19,
+       10
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.75,
+     "first_ticket": "2026-11-17T07:07:13.468357",
+     "last_ticket": "2026-12-13T15:41:43.174989",
+     "delta_vs_previous": {
+      "mean_hits": -0.012,
+      "mean_error_distance": -0.432,
+      "error_share_random_as_good": -0.082,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.021
+     }
+    },
+    "NashHotFilter": {
+     "tickets": 35,
+     "scored": 34,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 14,
+     "made_after_labelled_draw": 7,
+     "mean_hits": 0.412,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.9717,
+     "hit_distribution": {
+      "0": 23,
+      "1": 9,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 17.1,
+      "1": 13.1,
+      "2": 3.41,
+      "3": 0.37,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 27.026,
+     "random_error_mean": 26.525,
+     "error_share_random_as_good": 0.6205,
+     "ticket_sum_mean": 161.91,
+     "ticket_sum_z_vs_history": -0.348,
+     "odd_mean": 3.0,
+     "low_mean": 3.343,
+     "consec_mean": 0.629,
+     "hot10_share": 0.329,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.103,
+     "numbers_used": 49,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       19,
+       10
+      ],
+      [
+       14,
+       9
+      ],
+      [
+       2,
+       8
+      ],
+      [
+       10,
+       8
+      ],
+      [
+       13,
+       8
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       47,
+       7
+      ],
+      [
+       54,
+       7
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.706,
+     "first_ticket": "2026-11-17T07:08:55.140937",
+     "last_ticket": "2026-12-13T15:40:24.149055",
+     "delta_vs_previous": {
+      "mean_hits": 0.066,
+      "mean_error_distance": 1.836,
+      "error_share_random_as_good": 0.351,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.016
+     }
+    },
+    "XGBoost": {
+     "tickets": 24,
+     "scored": 23,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 6,
+     "made_after_labelled_draw": 3,
+     "mean_hits": 0.522,
+     "expected_hits_random": 0.6207,
+     "hits_p_value_vs_random": 0.7887,
+     "hit_distribution": {
+      "0": 12,
+      "1": 10,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 11.57,
+      "1": 8.86,
+      "2": 2.31,
+      "3": 0.25,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 26.418,
+     "random_error_mean": 26.417,
+     "error_share_random_as_good": 0.503,
+     "ticket_sum_mean": 169.58,
+     "ticket_sum_z_vs_history": -0.158,
+     "odd_mean": 3.25,
+     "low_mean": 3.0,
+     "consec_mean": 0.583,
+     "hot10_share": 0.181,
+     "hot10_share_random": 0.1724,
+     "identical_to_previous_ticket_rate": 0.087,
+     "mean_jaccard_to_previous": 0.19,
+     "numbers_used": 51,
+     "numbers_in_game": 58,
+     "most_picked": [
+      [
+       39,
+       7
+      ],
+      [
+       12,
+       6
+      ],
+      [
+       22,
+       5
+      ],
+      [
+       34,
+       5
+      ],
+      [
+       51,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       21,
+       5
+      ],
+      [
+       32,
+       5
+      ]
+     ],
+     "overlap_with_last_draw_mean": 2.391,
+     "first_ticket": "2026-11-17T07:08:50.232550",
+     "last_ticket": "2026-12-13T15:40:52.236625",
+     "delta_vs_previous": {
+      "mean_hits": -0.078,
+      "mean_error_distance": -2.259,
+      "error_share_random_as_good": -0.345,
+      "identical_to_previous_ticket_rate": -0.038,
+      "hot10_share": 0.005
+     }
+    }
+   },
+   "model_pair_overlap_mean": {
+    "Miro|NashHotFilter": 2.16,
+    "DRL|Miro": 2.11,
+    "AnomalyDetection|Miro": 1.89,
+    "DecisionTree|Miro": 1.47,
+    "MarkovChain|Miro": 1.21,
+    "Miro|XGBoost": 0.93,
+    "DRL|NashHotFilter": 0.89,
+    "AnomalyDetection|MarkovChain": 0.74,
+    "DecisionTree|XGBoost": 0.73,
+    "MarkovChain|XGBoost": 0.73,
+    "AnomalyDetection|DRL": 0.68,
+    "AnomalyDetection|DecisionTree": 0.68,
+    "DRL|DecisionTree": 0.68,
+    "NashHotFilter|XGBoost": 0.67,
+    "DecisionTree|MarkovChain": 0.63,
+    "AnomalyDetection|XGBoost": 0.6,
+    "DRL|MarkovChain": 0.58,
+    "DecisionTree|NashHotFilter": 0.58,
+    "DRL|XGBoost": 0.53,
+    "MarkovChain|NashHotFilter": 0.53,
+    "AnomalyDetection|NashHotFilter": 0.47
+   }
+  },
+  "grand_lotto_6_55": {
+   "name": "Grand Lotto 6/55",
+   "game": {
+    "draws": 1796,
+    "first_draw": "2015-01-04",
+    "last_draw": "2026-12-12",
+    "uniformity_chi2": 83.51,
+    "uniformity_p": 0.0062,
+    "sum_mean": 168.83,
+    "sum_std": 38.11,
+    "odd_mean": 3.053,
+    "low_mean": 2.925,
+    "consec_mean": 0.518,
+    "hot10": [
+     6,
+     9,
+     20,
+     28,
+     33,
+     41,
+     42,
+     44,
+     52,
+     54
+    ],
+    "expected_hits_random": 0.6545,
+    "hot10_last100_hits_next_draw": 1.143,
+    "hot10_expected_if_random": 1.091
+   },
+   "models": {
+    "AnomalyDetection": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.765,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.3137,
+     "hit_distribution": {
+      "0": 6,
+      "1": 9,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 8.2,
+      "1": 6.71,
+      "2": 1.86,
+      "3": 0.22,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 21.35,
+     "random_error_mean": 25.16,
+     "error_share_random_as_good": 0.0405,
+     "ticket_sum_mean": 169.0,
+     "ticket_sum_z_vs_history": 0.004,
+     "odd_mean": 3.235,
+     "low_mean": 3.176,
+     "consec_mean": 0.412,
+     "hot10_share": 0.176,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.056,
+     "numbers_used": 44,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       3,
+       7
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       46,
+       4
+      ],
+      [
+       25,
+       4
+      ],
+      [
+       26,
+       4
+      ],
+      [
+       42,
+       3
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       40,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.588,
+     "first_ticket": "2026-10-03T14:58:51.759502",
+     "last_ticket": "2026-12-12T11:56:48.336427",
+     "delta_vs_previous": {
+      "mean_hits": 0.015,
+      "mean_error_distance": -0.105,
+      "error_share_random_as_good": -0.022,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.012
+     }
+    },
+    "DRL": {
+     "tickets": 18,
+     "scored": 18,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 9,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.667,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.5226,
+     "hit_distribution": {
+      "0": 9,
+      "1": 6,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 8.68,
+      "1": 7.1,
+      "2": 1.97,
+      "3": 0.23,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 28.836,
+     "random_error_mean": 25.316,
+     "error_share_random_as_good": 0.932,
+     "ticket_sum_mean": 124.11,
+     "ticket_sum_z_vs_history": -1.173,
+     "odd_mean": 2.556,
+     "low_mean": 4.222,
+     "consec_mean": 0.5,
+     "hot10_share": 0.269,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.588,
+     "mean_jaccard_to_previous": 0.604,
+     "numbers_used": 30,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       7,
+       12
+      ],
+      [
+       14,
+       8
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       27,
+       6
+      ],
+      [
+       32,
+       6
+      ],
+      [
+       44,
+       6
+      ],
+      [
+       52,
+       6
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.222,
+     "first_ticket": "2026-09-29T04:54:28.986759",
+     "last_ticket": "2026-12-12T11:57:40.463158",
+     "delta_vs_previous": {
+      "mean_hits": -0.039,
+      "mean_error_distance": 0.386,
+      "error_share_random_as_good": 0.039,
+      "identical_to_previous_ticket_rate": -0.037,
+      "hot10_share": 0.004
+     }
+    },
+    "DecisionTree": {
+     "tickets": 14,
+     "scored": 14,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 6,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.643,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.5817,
+     "hit_distribution": {
+      "0": 5,
+      "1": 9,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 6.75,
+      "1": 5.53,
+      "2": 1.53,
+      "3": 0.18,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 22.918,
+     "random_error_mean": 24.742,
+     "error_share_random_as_good": 0.223,
+     "ticket_sum_mean": 162.5,
+     "ticket_sum_z_vs_history": -0.166,
+     "odd_mean": 3.357,
+     "low_mean": 3.143,
+     "consec_mean": 0.429,
+     "hot10_share": 0.19,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.052,
+     "numbers_used": 44,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       53,
+       4
+      ],
+      [
+       13,
+       4
+      ],
+      [
+       22,
+       4
+      ],
+      [
+       41,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       16,
+       3
+      ],
+      [
+       44,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.714,
+     "first_ticket": "2026-09-29T04:54:13.837155",
+     "last_ticket": "2026-12-12T11:57:08.988001",
+     "delta_vs_previous": {
+      "mean_hits": -0.049,
+      "mean_error_distance": -1.062,
+      "error_share_random_as_good": -0.157,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.011
+     }
+    },
+    "MarkovChain": {
+     "tickets": 18,
+     "scored": 18,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 9,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.833,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.1868,
+     "hit_distribution": {
+      "0": 6,
+      "1": 10,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 8.68,
+      "1": 7.1,
+      "2": 1.97,
+      "3": 0.23,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 31.61,
+     "random_error_mean": 25.391,
+     "error_share_random_as_good": 0.9985,
+     "ticket_sum_mean": 122.06,
+     "ticket_sum_z_vs_history": -1.227,
+     "odd_mean": 3.278,
+     "low_mean": 4.167,
+     "consec_mean": 0.444,
+     "hot10_share": 0.148,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.119,
+     "numbers_used": 46,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       1,
+       16
+      ],
+      [
+       12,
+       5
+      ],
+      [
+       15,
+       5
+      ],
+      [
+       13,
+       5
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       23,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.278,
+     "first_ticket": "2026-09-29T04:53:42.039761",
+     "last_ticket": "2026-12-12T11:56:50.292654",
+     "delta_vs_previous": {
+      "mean_hits": -0.049,
+      "mean_error_distance": -0.194,
+      "error_share_random_as_good": 0.004,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.001
+     }
+    },
+    "Miro": {
+     "tickets": 18,
+     "scored": 18,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 9,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.944,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.0678,
+     "hit_distribution": {
+      "0": 4,
+      "1": 11,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 8.68,
+      "1": 7.1,
+      "2": 1.97,
+      "3": 0.23,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 22.549,
+     "random_error_mean": 25.291,
+     "error_share_random_as_good": 0.1165,
+     "ticket_sum_mean": 188.72,
+     "ticket_sum_z_vs_history": 0.522,
+     "odd_mean": 2.167,
+     "low_mean": 2.444,
+     "consec_mean": 0.333,
+     "hot10_share": 0.574,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.196,
+     "numbers_used": 44,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       6,
+       10
+      ],
+      [
+       42,
+       10
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       52,
+       9
+      ],
+      [
+       54,
+       7
+      ],
+      [
+       41,
+       7
+      ],
+      [
+       44,
+       5
+      ],
+      [
+       43,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.778,
+     "first_ticket": "2026-09-29T04:54:56.216196",
+     "last_ticket": "2026-12-12T11:58:00.458408",
+     "delta_vs_previous": {
+      "mean_hits": -0.056,
+      "mean_error_distance": -0.467,
+      "error_share_random_as_good": -0.031,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.004
+     }
+    },
+    "NashHotFilter": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.765,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.3137,
+     "hit_distribution": {
+      "0": 8,
+      "1": 6,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 8.2,
+      "1": 6.71,
+      "2": 1.86,
+      "3": 0.22,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 24.044,
+     "random_error_mean": 25.014,
+     "error_share_random_as_good": 0.339,
+     "ticket_sum_mean": 159.35,
+     "ticket_sum_z_vs_history": -0.249,
+     "odd_mean": 3.0,
+     "low_mean": 3.0,
+     "consec_mean": 1.118,
+     "hot10_share": 0.314,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.09,
+     "numbers_used": 38,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       43,
+       8
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       42,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       29,
+       5
+      ],
+      [
+       44,
+       5
+      ],
+      [
+       17,
+       4
+      ],
+      [
+       4,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.529,
+     "first_ticket": "2026-10-03T14:58:55.775754",
+     "last_ticket": "2026-12-12T11:56:51.811551",
+     "delta_vs_previous": {
+      "mean_hits": -0.047,
+      "mean_error_distance": -0.118,
+      "error_share_random_as_good": -0.02,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.012
+     }
+    },
+    "XGBoost": {
+     "tickets": 12,
+     "scored": 12,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 5,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.5,
+     "expected_hits_random": 0.6545,
+     "hits_p_value_vs_random": 0.824,
+     "hit_distribution": {
+      "0": 6,
+      "1": 6,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.79,
+      "1": 4.74,
+      "2": 1.32,
+      "3": 0.15,
+      "4": 0.01,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 21.602,
+     "random_error_mean": 25.223,
+     "error_share_random_as_good": 0.1115,
+     "ticket_sum_mean": 176.25,
+     "ticket_sum_z_vs_history": 0.195,
+     "odd_mean": 2.417,
+     "low_mean": 2.917,
+     "consec_mean": 0.167,
+     "hot10_share": 0.222,
+     "hot10_share_random": 0.1818,
+     "identical_to_previous_ticket_rate": 0.182,
+     "mean_jaccard_to_previous": 0.217,
+     "numbers_used": 40,
+     "numbers_in_game": 55,
+     "most_picked": [
+      [
+       23,
+       4
+      ],
+      [
+       36,
+       4
+      ],
+      [
+       26,
+       4
+      ],
+      [
+       50,
+       3
+      ],
+      [
+       54,
+       3
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       12,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 3.667,
+     "first_ticket": "2026-09-29T04:54:14.504072",
+     "last_ticket": "2026-12-12T11:57:20.106447",
+     "delta_vs_previous": {
+      "mean_hits": -0.045,
+      "mean_error_distance": -0.016,
+      "error_share_random_as_good": 0.019,
+      "identical_to_previous_ticket_rate": -0.018,
+      "hot10_share": -0.02
+     }
+    }
+   },
+   "model_pair_overlap_mean": {
+    "Miro|NashHotFilter": 2.79,
+    "AnomalyDetection|Miro": 2.43,
+    "Miro|XGBoost": 1.73,
+    "DecisionTree|Miro": 1.62,
+    "DRL|Miro": 1.6,
+    "MarkovChain|Miro": 1.07,
+    "AnomalyDetection|DRL": 0.93,
+    "DecisionTree|XGBoost": 0.91,
+    "DRL|DecisionTree": 0.85,
+    "AnomalyDetection|DecisionTree": 0.83,
+    "DecisionTree|MarkovChain": 0.77,
+    "DecisionTree|NashHotFilter": 0.75,
+    "AnomalyDetection|NashHotFilter": 0.71,
+    "DRL|NashHotFilter": 0.71,
+    "MarkovChain|NashHotFilter": 0.71,
+    "AnomalyDetection|XGBoost": 0.7,
+    "NashHotFilter|XGBoost": 0.7,
+    "AnomalyDetection|MarkovChain": 0.5,
+    "DRL|XGBoost": 0.45,
+    "DRL|MarkovChain": 0.4,
+    "MarkovChain|XGBoost": 0.36
+   }
+  },
+  "super_lotto_6_49": {
+   "name": "Super Lotto 6/49",
+   "game": {
+    "draws": 1788,
+    "first_draw": "2015-01-02",
+    "last_draw": "2026-12-13",
+    "uniformity_chi2": 46.93,
+    "uniformity_p": 0.5167,
+    "sum_mean": 150.2,
+    "sum_std": 33.11,
+    "odd_mean": 3.082,
+    "low_mean": 2.923,
+    "consec_mean": 0.633,
+    "hot10": [
+     3,
+     4,
+     13,
+     16,
+     19,
+     29,
+     30,
+     39,
+     41,
+     44
+    ],
+    "expected_hits_random": 0.7347,
+    "hot10_last100_hits_next_draw": 1.212,
+    "hot10_expected_if_random": 1.224
+   },
+   "models": {
+    "AnomalyDetection": {
+     "tickets": 16,
+     "scored": 16,
+     "invalid_tickets": 1,
+     "matched_next_draw_not_exact_date": 9,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.688,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.6499,
+     "hit_distribution": {
+      "0": 7,
+      "1": 7,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 6.98,
+      "1": 6.61,
+      "2": 2.12,
+      "3": 0.28,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 19.895,
+     "random_error_mean": 22.034,
+     "error_share_random_as_good": 0.1715,
+     "ticket_sum_mean": 150.0,
+     "ticket_sum_z_vs_history": -0.006,
+     "odd_mean": 2.875,
+     "low_mean": 2.938,
+     "consec_mean": 0.5,
+     "hot10_share": 0.219,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.075,
+     "numbers_used": 43,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       31,
+       5
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       43,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       48,
+       4
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       14,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.5,
+     "first_ticket": "2026-10-10T05:53:29.940460",
+     "last_ticket": "2026-12-12T11:59:26.999182",
+     "delta_vs_previous": {
+      "mean_hits": 0.021,
+      "mean_error_distance": -0.07,
+      "error_share_random_as_good": -0.01,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.008
+     }
+    },
+    "DRL": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 10,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 1.0,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.103,
+     "hit_distribution": {
+      "0": 4,
+      "1": 9,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 7.41,
+      "1": 7.02,
+      "2": 2.25,
+      "3": 0.3,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 22.961,
+     "random_error_mean": 21.926,
+     "error_share_random_as_good": 0.6995,
+     "ticket_sum_mean": 123.29,
+     "ticket_sum_z_vs_history": -0.813,
+     "odd_mean": 3.176,
+     "low_mean": 3.882,
+     "consec_mean": 0.118,
+     "hot10_share": 0.216,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.5,
+     "mean_jaccard_to_previous": 0.524,
+     "numbers_used": 26,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       16,
+       12
+      ],
+      [
+       37,
+       12
+      ],
+      [
+       2,
+       10
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       21,
+       8
+      ],
+      [
+       31,
+       5
+      ],
+      [
+       35,
+       5
+      ]
+     ],
+     "overlap_with_last_draw_mean": 1.059,
+     "first_ticket": "2026-10-03T15:06:23.668855",
+     "last_ticket": "2026-12-12T12:00:01.068840",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": -0.677,
+      "error_share_random_as_good": -0.074,
+      "identical_to_previous_ticket_rate": -0.033,
+      "hot10_share": -0.003
+     }
+    },
+    "DecisionTree": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 10,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.176,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.9999,
+     "hit_distribution": {
+      "0": 14,
+      "1": 3,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 7.41,
+      "1": 7.02,
+      "2": 2.25,
+      "3": 0.3,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 24.02,
+     "random_error_mean": 21.984,
+     "error_share_random_as_good": 0.839,
+     "ticket_sum_mean": 152.06,
+     "ticket_sum_z_vs_history": 0.056,
+     "odd_mean": 2.765,
+     "low_mean": 2.588,
+     "consec_mean": 0.941,
+     "hot10_share": 0.216,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.073,
+     "numbers_used": 41,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       33,
+       5
+      ],
+      [
+       29,
+       5
+      ],
+      [
+       31,
+       4
+      ],
+      [
+       18,
+       4
+      ],
+      [
+       22,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       41,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.706,
+     "first_ticket": "2026-10-03T15:06:04.975326",
+     "last_ticket": "2026-12-12T11:59:42.124453",
+     "delta_vs_previous": {
+      "mean_hits": -0.012,
+      "mean_error_distance": 0.539,
+      "error_share_random_as_good": 0.095,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.008
+     }
+    },
+    "MarkovChain": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 1,
+     "matched_next_draw_not_exact_date": 10,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.471,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.9511,
+     "hit_distribution": {
+      "0": 12,
+      "1": 2,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 7.41,
+      "1": 7.02,
+      "2": 2.25,
+      "3": 0.3,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 24.499,
+     "random_error_mean": 21.904,
+     "error_share_random_as_good": 0.8885,
+     "ticket_sum_mean": 120.35,
+     "ticket_sum_z_vs_history": -0.901,
+     "odd_mean": 3.294,
+     "low_mean": 3.647,
+     "consec_mean": 0.353,
+     "hot10_share": 0.216,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.139,
+     "numbers_used": 44,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       1,
+       14
+      ],
+      [
+       20,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       22,
+       4
+      ],
+      [
+       7,
+       3
+      ],
+      [
+       34,
+       3
+      ],
+      [
+       42,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.765,
+     "first_ticket": "2026-10-03T15:05:51.936844",
+     "last_ticket": "2026-12-12T11:59:28.417574",
+     "delta_vs_previous": {
+      "mean_hits": 0.033,
+      "mean_error_distance": -0.89,
+      "error_share_random_as_good": -0.046,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.008
+     }
+    },
+    "Miro": {
+     "tickets": 18,
+     "scored": 18,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 11,
+     "made_after_labelled_draw": 3,
+     "mean_hits": 0.778,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.4538,
+     "hit_distribution": {
+      "0": 8,
+      "1": 6,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 7.85,
+      "1": 7.43,
+      "2": 2.38,
+      "3": 0.32,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 19.569,
+     "random_error_mean": 22.003,
+     "error_share_random_as_good": 0.1155,
+     "ticket_sum_mean": 131.78,
+     "ticket_sum_z_vs_history": -0.556,
+     "odd_mean": 3.556,
+     "low_mean": 3.278,
+     "consec_mean": 0.778,
+     "hot10_share": 0.815,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.4,
+     "numbers_used": 25,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       19,
+       16
+      ],
+      [
+       30,
+       14
+      ],
+      [
+       3,
+       11
+      ],
+      [
+       29,
+       11
+      ],
+      [
+       41,
+       10
+      ],
+      [
+       4,
+       9
+      ],
+      [
+       13,
+       8
+      ],
+      [
+       16,
+       5
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.778,
+     "first_ticket": "2026-10-03T15:06:41.096891",
+     "last_ticket": "2026-12-12T12:00:19.407971",
+     "delta_vs_previous": {
+      "mean_hits": 0.013,
+      "mean_error_distance": -0.554,
+      "error_share_random_as_good": -0.057,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.001
+     }
+    },
+    "NashHotFilter": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 10,
+     "made_after_labelled_draw": 3,
+     "mean_hits": 1.059,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.0594,
+     "hit_distribution": {
+      "0": 6,
+      "1": 6,
+      "2": 3,
+      "3": 2,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 7.41,
+      "1": 7.02,
+      "2": 2.25,
+      "3": 0.3,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 2,
+     "mean_error_distance": 22.908,
+     "random_error_mean": 22.12,
+     "error_share_random_as_good": 0.6505,
+     "ticket_sum_mean": 113.35,
+     "ticket_sum_z_vs_history": -1.113,
+     "odd_mean": 3.824,
+     "low_mean": 3.824,
+     "consec_mean": 0.765,
+     "hot10_share": 0.843,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.125,
+     "mean_jaccard_to_previous": 0.463,
+     "numbers_used": 10,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       19,
+       13
+      ],
+      [
+       4,
+       12
+      ],
+      [
+       13,
+       11
+      ],
+      [
+       29,
+       11
+      ],
+      [
+       41,
+       11
+      ],
+      [
+       7,
+       10
+      ],
+      [
+       16,
+       10
+      ],
+      [
+       3,
+       9
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.765,
+     "first_ticket": "2026-10-10T05:53:28.730169",
+     "last_ticket": "2026-12-12T11:59:25.750347",
+     "delta_vs_previous": {
+      "mean_hits": -0.066,
+      "mean_error_distance": -0.293,
+      "error_share_random_as_good": 0.01,
+      "identical_to_previous_ticket_rate": -0.008,
+      "hot10_share": -0.011
+     }
+    },
+    "XGBoost": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 10,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.765,
+     "expected_hits_random": 0.7347,
+     "hits_p_value_vs_random": 0.486,
+     "hit_distribution": {
+      "0": 7,
+      "1": 7,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 7.41,
+      "1": 7.02,
+      "2": 2.25,
+      "3": 0.3,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 21.216,
+     "random_error_mean": 21.984,
+     "error_share_random_as_good": 0.378,
+     "ticket_sum_mean": 157.88,
+     "ticket_sum_z_vs_history": 0.232,
+     "odd_mean": 2.588,
+     "low_mean": 2.706,
+     "consec_mean": 0.647,
+     "hot10_share": 0.255,
+     "hot10_share_random": 0.2041,
+     "identical_to_previous_ticket_rate": 0.125,
+     "mean_jaccard_to_previous": 0.177,
+     "numbers_used": 43,
+     "numbers_in_game": 49,
+     "most_picked": [
+      [
+       44,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       39,
+       5
+      ],
+      [
+       36,
+       5
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       13,
+       4
+      ],
+      [
+       22,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.765,
+     "first_ticket": "2026-10-03T15:06:10.421331",
+     "last_ticket": "2026-12-12T11:59:49.604983",
+     "delta_vs_previous": {
+      "mean_hits": 0.015,
+      "mean_error_distance": -0.451,
+      "error_share_random_as_good": -0.054,
+      "identical_to_previous_ticket_rate": -0.008,
+      "hot10_share": -0.005
+     }
+    }
+   },
+   "model_pair_overlap_mean": {
+    "Miro|NashHotFilter": 4.0,
+    "DecisionTree|Miro": 1.6,
+    "Miro|XGBoost": 1.53,
+    "DecisionTree|XGBoost": 1.47,
+    "DRL|Miro": 1.4,
+    "AnomalyDetection|Miro": 1.36,
+    "MarkovChain|Miro": 1.13,
+    "DRL|DecisionTree": 0.87,
+    "MarkovChain|XGBoost": 0.87,
+    "MarkovChain|NashHotFilter": 0.79,
+    "AnomalyDetection|DRL": 0.71,
+    "AnomalyDetection|NashHotFilter": 0.71,
+    "DRL|NashHotFilter": 0.71,
+    "DecisionTree|NashHotFilter": 0.71,
+    "AnomalyDetection|XGBoost": 0.64,
+    "NashHotFilter|XGBoost": 0.64,
+    "DRL|XGBoost": 0.6,
+    "DRL|MarkovChain": 0.53,
+    "AnomalyDetection|DecisionTree": 0.5,
+    "AnomalyDetection|MarkovChain": 0.5,
+    "DecisionTree|MarkovChain": 0.4
+   }
+  },
+  "mega_lotto_6_45": {
+   "name": "Mega Lotto 6/45",
+   "game": {
+    "draws": 1793,
+    "first_draw": "2015-01-04",
+    "last_draw": "2026-12-11",
+    "uniformity_chi2": 50.5,
+    "uniformity_p": 0.232,
+    "sum_mean": 138.47,
+    "sum_std": 29.9,
+    "odd_mean": 3.109,
+    "low_mean": 2.891,
+    "consec_mean": 0.648,
+    "hot10": [
+     3,
+     4,
+     5,
+     10,
+     25,
+     27,
+     31,
+     38,
+     42,
+     43
+    ],
+    "expected_hits_random": 0.8,
+    "hot10_last100_hits_next_draw": 1.325,
+    "hot10_expected_if_random": 1.333
+   },
+   "models": {
+    "AnomalyDetection": {
+     "tickets": 15,
+     "scored": 14,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 12,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.643,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.8204,
+     "hit_distribution": {
+      "0": 5,
+      "1": 9,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.61,
+      "1": 5.94,
+      "2": 2.12,
+      "3": 0.31,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 16.628,
+     "random_error_mean": 20.764,
+     "error_share_random_as_good": 0.0175,
+     "ticket_sum_mean": 138.07,
+     "ticket_sum_z_vs_history": -0.013,
+     "odd_mean": 3.267,
+     "low_mean": 2.933,
+     "consec_mean": 0.267,
+     "hot10_share": 0.244,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.071,
+     "mean_jaccard_to_previous": 0.14,
+     "numbers_used": 38,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       3,
+       8
+      ],
+      [
+       36,
+       6
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       14,
+       5
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       45,
+       4
+      ],
+      [
+       37,
+       4
+      ],
+      [
+       39,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.643,
+     "first_ticket": "2026-09-12T16:16:46.713423",
+     "last_ticket": "2026-12-12T12:00:49.127062",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": -0.003,
+      "identical_to_previous_ticket_rate": -0.006,
+      "hot10_share": 0.006
+     }
+    },
+    "DRL": {
+     "tickets": 16,
+     "scored": 15,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 13,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.867,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.4228,
+     "hit_distribution": {
+      "0": 4,
+      "1": 9,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 6.01,
+      "1": 6.36,
+      "2": 2.27,
+      "3": 0.34,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 20.807,
+     "random_error_mean": 20.44,
+     "error_share_random_as_good": 0.5765,
+     "ticket_sum_mean": 124.88,
+     "ticket_sum_z_vs_history": -0.455,
+     "odd_mean": 4.375,
+     "low_mean": 3.5,
+     "consec_mean": 0.812,
+     "hot10_share": 0.094,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.333,
+     "mean_jaccard_to_previous": 0.402,
+     "numbers_used": 26,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       1,
+       10
+      ],
+      [
+       35,
+       9
+      ],
+      [
+       15,
+       6
+      ],
+      [
+       39,
+       6
+      ],
+      [
+       20,
+       5
+      ],
+      [
+       27,
+       5
+      ],
+      [
+       28,
+       5
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.867,
+     "first_ticket": "2026-09-06T14:00:34.449808",
+     "last_ticket": "2026-12-12T12:01:29.727309",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": 0.009,
+      "identical_to_previous_ticket_rate": -0.024,
+      "hot10_share": 0.016
+     }
+    },
+    "DecisionTree": {
+     "tickets": 15,
+     "scored": 14,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 12,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.714,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.7114,
+     "hit_distribution": {
+      "0": 7,
+      "1": 4,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.61,
+      "1": 5.94,
+      "2": 2.12,
+      "3": 0.31,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 21.089,
+     "random_error_mean": 20.842,
+     "error_share_random_as_good": 0.564,
+     "ticket_sum_mean": 142.0,
+     "ticket_sum_z_vs_history": 0.118,
+     "odd_mean": 2.667,
+     "low_mean": 2.6,
+     "consec_mean": 0.8,
+     "hot10_share": 0.256,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.081,
+     "numbers_used": 41,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       40,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       23,
+       5
+      ],
+      [
+       34,
+       4
+      ],
+      [
+       45,
+       4
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       28,
+       4
+      ],
+      [
+       20,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 1.0,
+     "first_ticket": "2026-09-12T16:17:13.014818",
+     "last_ticket": "2026-12-12T12:01:07.889034",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": -0.007,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.018
+     }
+    },
+    "MarkovChain": {
+     "tickets": 15,
+     "scored": 14,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 12,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.571,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.9009,
+     "hit_distribution": {
+      "0": 7,
+      "1": 6,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.61,
+      "1": 5.94,
+      "2": 2.12,
+      "3": 0.31,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 25.038,
+     "random_error_mean": 20.822,
+     "error_share_random_as_good": 0.983,
+     "ticket_sum_mean": 104.07,
+     "ticket_sum_z_vs_history": -1.151,
+     "odd_mean": 3.667,
+     "low_mean": 3.733,
+     "consec_mean": 0.4,
+     "hot10_share": 0.211,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.147,
+     "numbers_used": 37,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       1,
+       15
+      ],
+      [
+       14,
+       4
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       10,
+       3
+      ],
+      [
+       28,
+       3
+      ],
+      [
+       34,
+       3
+      ],
+      [
+       13,
+       3
+      ],
+      [
+       19,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.5,
+     "first_ticket": "2026-09-12T16:16:45.770847",
+     "last_ticket": "2026-12-12T12:00:52.400835",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": 0.016,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.015
+     }
+    },
+    "Miro": {
+     "tickets": 16,
+     "scored": 15,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 13,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.933,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.3025,
+     "hit_distribution": {
+      "0": 4,
+      "1": 9,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 6.01,
+      "1": 6.36,
+      "2": 2.27,
+      "3": 0.34,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 22.609,
+     "random_error_mean": 20.51,
+     "error_share_random_as_good": 0.847,
+     "ticket_sum_mean": 149.06,
+     "ticket_sum_z_vs_history": 0.354,
+     "odd_mean": 3.188,
+     "low_mean": 2.375,
+     "consec_mean": 0.438,
+     "hot10_share": 0.625,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.194,
+     "numbers_used": 32,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       42,
+       10
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       10,
+       7
+      ],
+      [
+       38,
+       7
+      ],
+      [
+       31,
+       7
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       27,
+       5
+      ],
+      [
+       25,
+       5
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.933,
+     "first_ticket": "2026-09-06T14:00:54.104323",
+     "last_ticket": "2026-12-12T12:01:49.822852",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": 0.004,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.019
+     }
+    },
+    "NashHotFilter": {
+     "tickets": 15,
+     "scored": 14,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 12,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.929,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.3196,
+     "hit_distribution": {
+      "0": 5,
+      "1": 6,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.61,
+      "1": 5.94,
+      "2": 2.12,
+      "3": 0.31,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 23.323,
+     "random_error_mean": 20.73,
+     "error_share_random_as_good": 0.8755,
+     "ticket_sum_mean": 129.93,
+     "ticket_sum_z_vs_history": -0.286,
+     "odd_mean": 3.0,
+     "low_mean": 3.067,
+     "consec_mean": 0.667,
+     "hot10_share": 0.367,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.091,
+     "numbers_used": 31,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       11,
+       6
+      ],
+      [
+       34,
+       6
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       30,
+       5
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       38,
+       5
+      ],
+      [
+       17,
+       4
+      ],
+      [
+       42,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.786,
+     "first_ticket": "2026-09-12T16:16:47.651019",
+     "last_ticket": "2026-12-12T12:00:54.835253",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": -0.009,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.002
+     }
+    },
+    "XGBoost": {
+     "tickets": 15,
+     "scored": 14,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 12,
+     "made_after_labelled_draw": 1,
+     "mean_hits": 0.643,
+     "expected_hits_random": 0.8,
+     "hits_p_value_vs_random": 0.8204,
+     "hit_distribution": {
+      "0": 7,
+      "1": 6,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.61,
+      "1": 5.94,
+      "2": 2.12,
+      "3": 0.31,
+      "4": 0.02,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 25.436,
+     "random_error_mean": 20.758,
+     "error_share_random_as_good": 0.986,
+     "ticket_sum_mean": 153.73,
+     "ticket_sum_z_vs_history": 0.51,
+     "odd_mean": 2.933,
+     "low_mean": 2.133,
+     "consec_mean": 0.4,
+     "hot10_share": 0.322,
+     "hot10_share_random": 0.2222,
+     "identical_to_previous_ticket_rate": 0.286,
+     "mean_jaccard_to_previous": 0.332,
+     "numbers_used": 36,
+     "numbers_in_game": 45,
+     "most_picked": [
+      [
+       43,
+       8
+      ],
+      [
+       24,
+       7
+      ],
+      [
+       45,
+       4
+      ],
+      [
+       28,
+       4
+      ],
+      [
+       31,
+       4
+      ],
+      [
+       26,
+       4
+      ],
+      [
+       14,
+       3
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 3.214,
+     "first_ticket": "2026-09-12T16:17:14.383725",
+     "last_ticket": "2026-12-12T12:01:14.361521",
+     "delta_vs_previous": {
+      "mean_hits": 0.0,
+      "mean_error_distance": 0.0,
+      "error_share_random_as_good": 0.005,
+      "identical_to_previous_ticket_rate": -0.022,
+      "hot10_share": -0.011
+     }
+    }
+   },
+   "model_pair_overlap_mean": {
+    "Miro|NashHotFilter": 3.08,
+    "AnomalyDetection|Miro": 2.0,
+    "Miro|XGBoost": 2.0,
+    "DecisionTree|Miro": 1.62,
+    "DecisionTree|XGBoost": 1.46,
+    "DRL|Miro": 1.36,
+    "MarkovChain|Miro": 1.23,
+    "DRL|MarkovChain": 1.08,
+    "DecisionTree|MarkovChain": 1.0,
+    "AnomalyDetection|DecisionTree": 0.85,
+    "DRL|XGBoost": 0.85,
+    "MarkovChain|XGBoost": 0.85,
+    "NashHotFilter|XGBoost": 0.85,
+    "AnomalyDetection|NashHotFilter": 0.77,
+    "DRL|NashHotFilter": 0.77,
+    "MarkovChain|NashHotFilter": 0.77,
+    "AnomalyDetection|DRL": 0.69,
+    "DRL|DecisionTree": 0.69,
+    "DecisionTree|NashHotFilter": 0.69,
+    "AnomalyDetection|MarkovChain": 0.62,
+    "AnomalyDetection|XGBoost": 0.62
+   }
+  },
+  "lotto_6_42": {
+   "name": "Lotto 6/42",
+   "game": {
+    "draws": 1788,
+    "first_draw": "2015-01-08",
+    "last_draw": "2026-12-12",
+    "uniformity_chi2": 23.55,
+    "uniformity_p": 0.9868,
+    "sum_mean": 129.2,
+    "sum_std": 27.92,
+    "odd_mean": 3.033,
+    "low_mean": 3.007,
+    "consec_mean": 0.742,
+    "hot10": [
+     5,
+     12,
+     15,
+     16,
+     18,
+     19,
+     25,
+     31,
+     36,
+     41
+    ],
+    "expected_hits_random": 0.8571,
+    "hot10_last100_hits_next_draw": 1.441,
+    "hot10_expected_if_random": 1.429
+   },
+   "models": {
+    "AnomalyDetection": {
+     "tickets": 16,
+     "scored": 16,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.5,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.9791,
+     "hit_distribution": {
+      "0": 10,
+      "1": 4,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.94,
+      "1": 6.9,
+      "2": 2.69,
+      "3": 0.44,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 16.063,
+     "random_error_mean": 18.951,
+     "error_share_random_as_good": 0.0485,
+     "ticket_sum_mean": 129.0,
+     "ticket_sum_z_vs_history": -0.007,
+     "odd_mean": 3.0,
+     "low_mean": 2.938,
+     "consec_mean": 0.688,
+     "hot10_share": 0.229,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.069,
+     "numbers_used": 38,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       3,
+       8
+      ],
+      [
+       12,
+       5
+      ],
+      [
+       37,
+       4
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       42,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       21,
+       3
+      ],
+      [
+       22,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 1.062,
+     "first_ticket": "2026-10-03T15:03:39.830994",
+     "last_ticket": "2026-12-12T12:02:50.407449",
+     "delta_vs_previous": {
+      "mean_hits": -0.033,
+      "mean_error_distance": 0.133,
+      "error_share_random_as_good": -0.001,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.007
+     }
+    },
+    "DRL": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 9,
+     "made_after_labelled_draw": 3,
+     "mean_hits": 0.941,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.3801,
+     "hit_distribution": {
+      "0": 6,
+      "1": 7,
+      "2": 3,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 6.31,
+      "1": 7.33,
+      "2": 2.86,
+      "3": 0.46,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 17.426,
+     "random_error_mean": 18.765,
+     "error_share_random_as_good": 0.2315,
+     "ticket_sum_mean": 126.0,
+     "ticket_sum_z_vs_history": -0.115,
+     "odd_mean": 3.176,
+     "low_mean": 3.176,
+     "consec_mean": 0.412,
+     "hot10_share": 0.176,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.312,
+     "mean_jaccard_to_previous": 0.384,
+     "numbers_used": 31,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       40,
+       10
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       21,
+       7
+      ],
+      [
+       14,
+       6
+      ],
+      [
+       13,
+       6
+      ],
+      [
+       15,
+       5
+      ],
+      [
+       19,
+       4
+      ],
+      [
+       25,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.765,
+     "first_ticket": "2026-09-26T16:07:40.984747",
+     "last_ticket": "2026-12-12T12:03:29.730112",
+     "delta_vs_previous": {
+      "mean_hits": 0.003,
+      "mean_error_distance": -0.674,
+      "error_share_random_as_good": -0.164,
+      "identical_to_previous_ticket_rate": -0.021,
+      "hot10_share": -0.001
+     }
+    },
+    "DecisionTree": {
+     "tickets": 16,
+     "scored": 16,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.812,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.6381,
+     "hit_distribution": {
+      "0": 7,
+      "1": 5,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.94,
+      "1": 6.9,
+      "2": 2.69,
+      "3": 0.44,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 16.217,
+     "random_error_mean": 18.977,
+     "error_share_random_as_good": 0.061,
+     "ticket_sum_mean": 131.88,
+     "ticket_sum_z_vs_history": 0.096,
+     "odd_mean": 3.625,
+     "low_mean": 2.875,
+     "consec_mean": 0.688,
+     "hot10_share": 0.25,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.095,
+     "numbers_used": 37,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       29,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       14,
+       4
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       34,
+       4
+      ],
+      [
+       33,
+       4
+      ],
+      [
+       36,
+       4
+      ],
+      [
+       21,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 1.25,
+     "first_ticket": "2026-10-03T15:03:55.136988",
+     "last_ticket": "2026-12-12T12:03:09.591282",
+     "delta_vs_previous": {
+      "mean_hits": 0.012,
+      "mean_error_distance": 0.046,
+      "error_share_random_as_good": -0.006,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": 0.017
+     }
+    },
+    "MarkovChain": {
+     "tickets": 16,
+     "scored": 16,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.562,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.9537,
+     "hit_distribution": {
+      "0": 9,
+      "1": 5,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.94,
+      "1": 6.9,
+      "2": 2.69,
+      "3": 0.44,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 22.047,
+     "random_error_mean": 18.965,
+     "error_share_random_as_good": 0.954,
+     "ticket_sum_mean": 105.44,
+     "ticket_sum_z_vs_history": -0.851,
+     "odd_mean": 3.438,
+     "low_mean": 3.75,
+     "consec_mean": 0.438,
+     "hot10_share": 0.177,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.067,
+     "mean_jaccard_to_previous": 0.198,
+     "numbers_used": 37,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       1,
+       15
+      ],
+      [
+       21,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       16,
+       5
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       22,
+       4
+      ],
+      [
+       38,
+       3
+      ],
+      [
+       30,
+       3
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.938,
+     "first_ticket": "2026-10-03T15:03:40.864922",
+     "last_ticket": "2026-12-12T12:02:55.209656",
+     "delta_vs_previous": {
+      "mean_hits": -0.038,
+      "mean_error_distance": 0.768,
+      "error_share_random_as_good": 0.044,
+      "identical_to_previous_ticket_rate": -0.004,
+      "hot10_share": 0.01
+     }
+    },
+    "Miro": {
+     "tickets": 17,
+     "scored": 17,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 9,
+     "made_after_labelled_draw": 3,
+     "mean_hits": 0.882,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.4978,
+     "hit_distribution": {
+      "0": 6,
+      "1": 8,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 6.31,
+      "1": 7.33,
+      "2": 2.86,
+      "3": 0.46,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 1,
+     "mean_error_distance": 14.545,
+     "random_error_mean": 18.731,
+     "error_share_random_as_good": 0.004,
+     "ticket_sum_mean": 141.12,
+     "ticket_sum_z_vs_history": 0.427,
+     "odd_mean": 2.882,
+     "low_mean": 3.0,
+     "consec_mean": 0.294,
+     "hot10_share": 0.569,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.256,
+     "numbers_used": 27,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       36,
+       11
+      ],
+      [
+       41,
+       10
+      ],
+      [
+       18,
+       10
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       19,
+       7
+      ],
+      [
+       31,
+       7
+      ],
+      [
+       14,
+       5
+      ]
+     ],
+     "overlap_with_last_draw_mean": 1.235,
+     "first_ticket": "2026-09-26T16:08:02.465746",
+     "last_ticket": "2026-12-12T12:03:47.871886",
+     "delta_vs_previous": {
+      "mean_hits": -0.056,
+      "mean_error_distance": 0.248,
+      "error_share_random_as_good": 0.002,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.014
+     }
+    },
+    "NashHotFilter": {
+     "tickets": 16,
+     "scored": 16,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.75,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.75,
+     "hit_distribution": {
+      "0": 7,
+      "1": 6,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.94,
+      "1": 6.9,
+      "2": 2.69,
+      "3": 0.44,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 17.728,
+     "random_error_mean": 19.016,
+     "error_share_random_as_good": 0.25,
+     "ticket_sum_mean": 119.0,
+     "ticket_sum_z_vs_history": -0.365,
+     "odd_mean": 3.0,
+     "low_mean": 3.438,
+     "consec_mean": 0.938,
+     "hot10_share": 0.375,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.0,
+     "mean_jaccard_to_previous": 0.158,
+     "numbers_used": 29,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       12,
+       7
+      ],
+      [
+       13,
+       7
+      ],
+      [
+       36,
+       7
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       31,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       14,
+       5
+      ],
+      [
+       9,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 0.938,
+     "first_ticket": "2026-10-03T15:03:41.962568",
+     "last_ticket": "2026-12-12T12:02:53.807629",
+     "delta_vs_previous": {
+      "mean_hits": -0.05,
+      "mean_error_distance": -0.267,
+      "error_share_random_as_good": -0.066,
+      "identical_to_previous_ticket_rate": 0,
+      "hot10_share": -0.014
+     }
+    },
+    "XGBoost": {
+     "tickets": 16,
+     "scored": 16,
+     "invalid_tickets": 0,
+     "matched_next_draw_not_exact_date": 8,
+     "made_after_labelled_draw": 2,
+     "mean_hits": 0.938,
+     "expected_hits_random": 0.8571,
+     "hits_p_value_vs_random": 0.3933,
+     "hit_distribution": {
+      "0": 3,
+      "1": 11,
+      "2": 2,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+     },
+     "hit_distribution_expected": {
+      "0": 5.94,
+      "1": 6.9,
+      "2": 2.69,
+      "3": 0.44,
+      "4": 0.03,
+      "5": 0.0,
+      "6": 0.0
+     },
+     "three_plus_hits": 0,
+     "mean_error_distance": 14.526,
+     "random_error_mean": 18.944,
+     "error_share_random_as_good": 0.003,
+     "ticket_sum_mean": 147.12,
+     "ticket_sum_z_vs_history": 0.642,
+     "odd_mean": 2.75,
+     "low_mean": 2.375,
+     "consec_mean": 1.188,
+     "hot10_share": 0.219,
+     "hot10_share_random": 0.2381,
+     "identical_to_previous_ticket_rate": 0.333,
+     "mean_jaccard_to_previous": 0.417,
+     "numbers_used": 35,
+     "numbers_in_game": 42,
+     "most_picked": [
+      [
+       7,
+       7
+      ],
+      [
+       28,
+       7
+      ],
+      [
+       40,
+       6
+      ],
+      [
+       11,
+       6
+      ],
+      [
+       36,
+       6
+      ],
+      [
+       24,
+       6
+      ],
+      [
+       41,
+       4
+      ],
+      [
+       42,
+       4
+      ]
+     ],
+     "overlap_with_last_draw_mean": 2.0,
+     "first_ticket": "2026-10-03T15:03:58.754432",
+     "last_ticket": "2026-12-12T12:03:15.307445",
+     "delta_vs_previous": {
+      "mean_hits": 0.005,
+      "mean_error_distance": 0.288,
+      "error_share_random_as_good": -0.005,
+      "identical_to_previous_ticket_rate": -0.024,
+      "hot10_share": -0.003
+     }
+    }
+   },
+   "model_pair_overlap_mean": {
+    "Miro|NashHotFilter": 2.87,
+    "Miro|XGBoost": 2.4,
+    "AnomalyDetection|Miro": 2.27,
+    "DecisionTree|XGBoost": 1.73,
+    "DRL|Miro": 1.56,
+    "DecisionTree|Miro": 1.27,
+    "MarkovChain|Miro": 1.27,
+    "NashHotFilter|XGBoost": 1.27,
+    "AnomalyDetection|DRL": 1.07,
+    "DecisionTree|MarkovChain": 1.07,
+    "AnomalyDetection|NashHotFilter": 1.0,
+    "MarkovChain|NashHotFilter": 1.0,
+    "AnomalyDetection|XGBoost": 0.93,
+    "DRL|NashHotFilter": 0.93,
+    "AnomalyDetection|DecisionTree": 0.8,
+    "AnomalyDetection|MarkovChain": 0.8,
+    "DRL|XGBoost": 0.8,
+    "DRL|DecisionTree": 0.67,
+    "MarkovChain|XGBoost": 0.67,
+    "DRL|MarkovChain": 0.6,
+    "DecisionTree|NashHotFilter": 0.4
+   }
+  }
+ }
+}
