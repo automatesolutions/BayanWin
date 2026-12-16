@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from config import Config
 from services.instantdb_client import instantdb
+from utils.accuracy_rows import own_draw_rows
 from utils.frequency_analysis import get_cold_numbers, get_hot_numbers
 from utils.llm_client import LLMClient
 
@@ -74,7 +75,11 @@ def compute_overlap(predictions: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def historical_model_stats(game_type: str) -> Dict[str, Any]:
-    """Aggregate recent accuracy by model_type (lower error_distance is better)."""
+    """Aggregate recent accuracy by model_type (lower error_distance is better).
+
+    Only each prediction's own-draw row counts (utils.accuracy_rows): older predictions
+    still carry rows scored against 2-6 neighbouring draws.
+    """
     try:
         accuracy = instantdb.get_prediction_accuracy(game_type)
     except Exception as e:
@@ -83,6 +88,12 @@ def historical_model_stats(game_type: str) -> Dict[str, Any]:
 
     preds = instantdb.get_predictions(game_type, limit=1000)
     pred_model = {str(p.get("id")): p.get("model_type") for p in preds}
+    try:
+        results = instantdb.get_results(game_type, limit=1000)
+        accuracy = own_draw_rows(accuracy, preds, results)
+    except Exception as e:
+        logger.warning("results fetch for accuracy filter failed: %s", e)
+        return {"by_model": {}, "note": "accuracy rows could not be paired with their draws"}
 
     by_model: Dict[str, List[float]] = defaultdict(list)
     for rec in accuracy:

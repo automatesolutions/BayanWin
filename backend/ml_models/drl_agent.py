@@ -20,6 +20,7 @@ from typing import List, Tuple, Dict, Optional
 from utils.data_processor import get_historical_data
 from utils.frequency_analysis import get_hot_numbers, get_cold_numbers, get_overdue_numbers
 from utils.error_distance_calculator import calculate_all_metrics
+from utils.accuracy_rows import own_draw_rows
 from config import Config
 import logging
 import os
@@ -41,6 +42,9 @@ ISOLATE_TICKET_RNG = True
 FINAL_PICK_TEMPERATURE = 0.1
 SHAPE_SCORE_SCALED = True
 PICK_CANDIDATES = 30
+# OWN_DRAW_ROWS_ONLY (2026-12-16): learn_from_accuracy_records uses one accuracy row per
+#   prediction, the one scored against the draw it was made for.
+OWN_DRAW_ROWS_ONLY = True
 
 
 def _numbers_to_deltas(numbers: List[int]) -> np.ndarray:
@@ -541,6 +545,12 @@ class DRLAgent:
         try:
             predictions = instantdb_client.get_predictions(game_type, limit=1000)
             results = instantdb_client.get_results(game_type, limit=1000)
+            # One row per prediction, against its own draw (older picks still have rows
+            # scored against 2-6 neighbouring draws, which taught DRL from the wrong numbers).
+            if OWN_DRAW_ROWS_ONLY:
+                accuracy_records = own_draw_rows(accuracy_records, predictions, results)
+                if len(accuracy_records) < 5:
+                    return
             drl_predictions = {p.get('id'): p for p in predictions if p.get('model_type') == 'DRL'}
             
             error_history = []

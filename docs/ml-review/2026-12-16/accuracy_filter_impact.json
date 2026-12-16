@@ -1,0 +1,322 @@
+{
+ "ultra_lotto_6_58": {
+  "rows_before": 365,
+  "rows_after": 218,
+  "before": {
+   "AnomalyDetection": [
+    54,
+    22.37
+   ],
+   "DRL": [
+    57,
+    23.53
+   ],
+   "DecisionTree": [
+    50,
+    26.35
+   ],
+   "MarkovChain": [
+    57,
+    28.52
+   ],
+   "Miro": [
+    60,
+    22.68
+   ],
+   "NashHotFilter": [
+    54,
+    28.6
+   ],
+   "XGBoost": [
+    33,
+    23.4
+   ]
+  },
+  "after": {
+   "AnomalyDetection": [
+    33,
+    22.04
+   ],
+   "DRL": [
+    33,
+    26.16
+   ],
+   "DecisionTree": [
+    30,
+    25.86
+   ],
+   "MarkovChain": [
+    33,
+    29.26
+   ],
+   "Miro": [
+    33,
+    22.65
+   ],
+   "NashHotFilter": [
+    33,
+    25.65
+   ],
+   "XGBoost": [
+    23,
+    24.19
+   ]
+  }
+ },
+ "grand_lotto_6_55": {
+  "rows_before": 274,
+  "rows_after": 61,
+  "before": {
+   "AnomalyDetection": [
+    41,
+    18.78
+   ],
+   "DRL": [
+    44,
+    26.33
+   ],
+   "DecisionTree": [
+    32,
+    22.65
+   ],
+   "MarkovChain": [
+    44,
+    30.38
+   ],
+   "Miro": [
+    44,
+    22.19
+   ],
+   "NashHotFilter": [
+    41,
+    22.23
+   ],
+   "XGBoost": [
+    28,
+    22.07
+   ]
+  },
+  "after": {
+   "AnomalyDetection": [
+    9,
+    22.75
+   ],
+   "DRL": [
+    10,
+    29.95
+   ],
+   "DecisionTree": [
+    7,
+    24.85
+   ],
+   "MarkovChain": [
+    10,
+    36.68
+   ],
+   "Miro": [
+    10,
+    22.79
+   ],
+   "NashHotFilter": [
+    9,
+    26.59
+   ],
+   "XGBoost": [
+    6,
+    19.2
+   ]
+  }
+ },
+ "super_lotto_6_49": {
+  "rows_before": 250,
+  "rows_after": 86,
+  "before": {
+   "AnomalyDetection": [
+    34,
+    18.53
+   ],
+   "DRL": [
+    36,
+    21.5
+   ],
+   "DecisionTree": [
+    36,
+    21.92
+   ],
+   "MarkovChain": [
+    37,
+    22.72
+   ],
+   "Miro": [
+    37,
+    19.3
+   ],
+   "NashHotFilter": [
+    34,
+    21.02
+   ],
+   "XGBoost": [
+    36,
+    20.29
+   ]
+  },
+  "after": {
+   "AnomalyDetection": [
+    12,
+    17.2
+   ],
+   "DRL": [
+    12,
+    20.92
+   ],
+   "DecisionTree": [
+    12,
+    24.21
+   ],
+   "MarkovChain": [
+    13,
+    23.2
+   ],
+   "Miro": [
+    13,
+    18.01
+   ],
+   "NashHotFilter": [
+    12,
+    21.13
+   ],
+   "XGBoost": [
+    12,
+    19.91
+   ]
+  }
+ },
+ "mega_lotto_6_45": {
+  "rows_before": 329,
+  "rows_after": 100,
+  "before": {
+   "AnomalyDetection": [
+    45,
+    17.89
+   ],
+   "DRL": [
+    50,
+    22.86
+   ],
+   "DecisionTree": [
+    45,
+    24.7
+   ],
+   "MarkovChain": [
+    46,
+    25.13
+   ],
+   "Miro": [
+    50,
+    23.86
+   ],
+   "NashHotFilter": [
+    47,
+    21.53
+   ],
+   "XGBoost": [
+    46,
+    25.83
+   ]
+  },
+  "after": {
+   "AnomalyDetection": [
+    14,
+    16.63
+   ],
+   "DRL": [
+    15,
+    20.81
+   ],
+   "DecisionTree": [
+    14,
+    21.09
+   ],
+   "MarkovChain": [
+    14,
+    25.04
+   ],
+   "Miro": [
+    15,
+    22.61
+   ],
+   "NashHotFilter": [
+    14,
+    23.32
+   ],
+   "XGBoost": [
+    14,
+    25.44
+   ]
+  }
+ },
+ "lotto_6_42": {
+  "rows_before": 314,
+  "rows_after": 72,
+  "before": {
+   "AnomalyDetection": [
+    44,
+    16.24
+   ],
+   "DRL": [
+    47,
+    19.27
+   ],
+   "DecisionTree": [
+    44,
+    17.77
+   ],
+   "MarkovChain": [
+    44,
+    22.95
+   ],
+   "Miro": [
+    47,
+    15.71
+   ],
+   "NashHotFilter": [
+    44,
+    20.33
+   ],
+   "XGBoost": [
+    44,
+    16.24
+   ]
+  },
+  "after": {
+   "AnomalyDetection": [
+    10,
+    13.67
+   ],
+   "DRL": [
+    11,
+    17.35
+   ],
+   "DecisionTree": [
+    10,
+    15.81
+   ],
+   "MarkovChain": [
+    10,
+    21.75
+   ],
+   "Miro": [
+    11,
+    14.03
+   ],
+   "NashHotFilter": [
+    10,
+    17.29
+   ],
+   "XGBoost": [
+    10,
+    12.48
+   ]
+  }
+ }
+}
