@@ -2,6 +2,16 @@
 
 Newest entry on top. Written by the daily `bayanwin-adsense-daily` task.
 
+## 2026-12-19
+
+- **AdSense:** Needs attention, "Site down or unavailable" (unchanged, re-read in Chrome at 13:15 Manila). Still no Request review button; the page still says "You can try again from Dec 19, 2026". It was still Dec 18 in Pacific time, so the throttle date looks like PST.
+- **Checks (all green, fifteenth green day, without following redirects):** `https://bayanwin.net/` and `https://www.bayanwin.net/` both 200 in 0.40-0.64 s for all four Google agents; `http://` of each host 302 to `https://` of the same host. DNS `www` CNAME to Google, both domain mappings present. ads.txt (both hosts), robots.txt and meta ok. 14 sitemap URLs 200 with titles and 250-1847 words. Logs 7 days: 280x200, 69x302, 5x404 (scanner probes), no frontend 5xx. Live revision lof-frontend-00037-jot.
+- **Crawler's own path:** still no AdSense crawler (Mediapartners-Google) visit from Google IPs since the fix. New: real Googlebot (192.178.6.x) crawled `https://www.bayanwin.net/` on 2026-12-18 02:10Z and got 200 with no redirect for robots.txt, the home page (desktop and mobile), JS, CSS and icons. That's the host where the AdSense crawler stopped on 12-04.
+- **Fix:** none needed.
+- **Review:** not requested. Condition 1 fails: no Request review button yet (throttled until Dec 19 Pacific). Conditions 2 and 4 hold. Condition 3 still has no AdSense crawler 200 of its own; Google's crawlers now get 200 on both hosts.
+- **Email:** not sent; `BAYANWIN_REPORT_EMAIL` is empty.
+- **Next:** tomorrow (2026-12-20) the button should be there; decide on the request then.
+
 ## 2026-12-18
 
 - **AdSense:** Needs attention, "Site down or unavailable" (unchanged, re-read in Chrome). No Request review button: "You can try again from Dec 19, 2026".
